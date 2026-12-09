@@ -29,7 +29,7 @@
       --bg-app: #F2F2F7;
       --bg-card: #FFFFFF;
       --bg-subcard: #F2F2F7;
-      --bg-nav: rgba(242, 242, 247, 0.94);
+      --bg-nav: rgba(242, 242, 247, 0.95);
       --border-subtle: rgba(0, 0, 0, 0.08);
       --text-primary: #1C1C1E;
       --text-secondary: #6E6E73;
@@ -38,7 +38,7 @@
       --bg-app: #000000;
       --bg-card: #1C1C1E;
       --bg-subcard: #2C2C2E;
-      --bg-nav: rgba(28, 28, 30, 0.94);
+      --bg-nav: rgba(28, 28, 30, 0.95);
       --border-subtle: rgba(255, 255, 255, 0.12);
       --text-primary: #F5F5F7;
       --text-secondary: #98989D;
@@ -50,8 +50,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif;
       -webkit-tap-highlight-color: transparent;
       padding-top: env(safe-area-inset-top);
-      /* Espacio extra abajo para que el cronómetro fijo y el tab bar no tapen nada */
-      padding-bottom: calc(176px + env(safe-area-inset-bottom));
+      padding-bottom: calc(184px + env(safe-area-inset-bottom));
       overscroll-behavior-y: none;
     }
 
@@ -101,7 +100,7 @@
             Claro
           </button>
           <button type="button" onclick="openExportModal()" class="px-3 py-1.5 rounded-full bg-[#007AFF] text-white text-[11px] font-semibold active:scale-95 transition">
-            Exportar
+            Exportar / Datos
           </button>
           <button type="button" onclick="openResetConfirm()" class="px-2.5 py-1.5 rounded-full ios-card text-[11px] font-semibold text-[#FF3B30] active:scale-95 transition">
             Reiniciar
@@ -122,7 +121,7 @@
   <!-- CONTENIDO PRINCIPAL -->
   <main id="app-content" class="max-w-xl mx-auto px-4 pt-4 space-y-4"></main>
 
-  <!-- TEMPORIZADOR SIEMPRE FIJO AL PIE DE LA VISTA (ENCIMA DEL TAB BAR) -->
+  <!-- TEMPORIZADOR SIEMPRE FIJO AL PIE DE LA VISTA -->
   <div id="rest-timer-bar" class="fixed left-0 right-0 z-40 px-3" style="bottom: calc(62px + env(safe-area-inset-bottom));">
     <div class="max-w-xl mx-auto ios-nav-blur border border-black/15 dark:border-white/15 rounded-2xl p-2.5 shadow-xl flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 pl-1">
@@ -133,7 +132,7 @@
         </div>
       </div>
 
-      <!-- PRESETS SOLICITADOS: 1:00, 1:30 y 2:00 -->
+      <!-- TIEMPOS REQUERIDOS: 1:00, 1:30 y 2:00 -->
       <div id="timer-presets" class="flex items-center gap-1.5">
         <button type="button" onclick="startTimer(60)" class="px-2.5 py-1.5 rounded-xl bg-[#007AFF]/15 active:scale-95 text-xs font-bold text-[#007AFF] transition">1:00</button>
         <button type="button" onclick="startTimer(90)" class="px-2.5 py-1.5 rounded-xl ios-subcard active:scale-95 text-xs font-semibold transition">1:30</button>
@@ -174,13 +173,13 @@
     </div>
   </nav>
 
-  <!-- MODAL EXPORTAR -->
+  <!-- MODAL EXPORTAR / DATOS -->
   <div id="export-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/50 p-4">
     <div class="ios-card max-w-md w-full p-5 space-y-4 shadow-2xl max-h-[88vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-black/10 dark:border-white/10 pb-3">
         <div>
           <h3 class="text-base font-bold">Exportar Datos y Backup</h3>
-          <p class="text-xs text-gray-500 dark:text-gray-400">Semana activa y respaldo completo</p>
+          <p class="text-xs text-gray-500 dark:text-gray-400">Semana activa y respaldo completo (v3)</p>
         </div>
         <button type="button" onclick="closeExportModal()" class="px-3 py-1 rounded-full ios-subcard text-xs font-semibold">Cerrar</button>
       </div>
@@ -262,13 +261,25 @@
             ]
           },
           {
-            id: "d1_e4", number: "4º", name: "Pull Over en Polea Alta",
+            id: "d1_e4", number: "4º", name: "Jalón Cerrado Polea Alta",
+            note: "1 segundo de parada en máxima contracción.",
+            sets: [
+              { id: "s1", label: "Aprox 1", detail: "10 reps", targetText: "65 kg" },
+              { id: "s2", label: "Aprox 2", detail: "8 reps", targetText: "80 kg" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps · 1s parada", targetText: "92,5 kg" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps", targetText: "80 kg" },
+              { id: "s5", label: "Back-Off 2", detail: "7-9 reps", targetText: "77,5 kg" }
+            ]
+          },
+          {
+            id: "d1_e5", number: "5º", name: "Pull Over en Polea Alta",
             note: "2 segundos de parada en máxima contracción.",
             sets: [
               { id: "s1", label: "Aprox 1", detail: "10 reps", targetText: "27,5 kg" },
               { id: "s2", label: "Aprox 2", detail: "8 reps", targetText: "35 kg" },
               { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps · 2s parada", targetText: "40 kg" },
-              { id: "s4", label: "Back-Off 1", detail: "8-10 reps", targetText: "35 kg" }
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps", targetText: "37,5 kg" },
+              { id: "s5", label: "Back-Off 2", detail: "7-9 reps", targetText: "35 kg" }
             ]
           }
         ]
@@ -380,33 +391,94 @@
         items: [
           { title: "Pasos diarios (NEAT)", text: "Mantén un objetivo diario constante de pasos fuera del entrenamiento de fuerza para sostener el gasto calórico sin comprometer la recuperación." },
           { title: "Semana 4 (Descarga)", text: "Reduce fatiga acumulada manteniendo la técnica limpia y dejando margen en reserva (RIR 3)." },
-          { title: "Notas libres por serie", text: "Usa la caja de texto de cada serie para anotar sensaciones, peso exacto usado, agarre o repeticiones logradas; se guarda automáticamente." }
+          { title: "Notas libres por serie y ejercicio", text: "Cada serie dispone de caja de texto libre para peso/reps/notas y cada ejercicio cuenta con su bloque de notas, guardándose automáticamente sin perder el foco." }
         ]
       }
     };
 
-    const STORAGE_KEY = 'mesociclo16_state_v2';
+    const STORAGE_KEY = 'mesociclo16_v3_state';
+
+    function emptyWeek() {
+      return {
+        completedSets: {},
+        freeWeights: {},
+        actualReps: {},
+        exerciseNotes: {},
+        neatSteps: "10000",
+        neatChecks: {
+          stepsToday: false,
+          foam1: false,
+          foam2: false,
+          hypo1: false,
+          hypo2: false,
+          hypo3: false
+        }
+      };
+    }
+
+    function createDefaultState() {
+      return {
+        currentTab: "day1",
+        activeWeek: 1,
+        theme: "dark",
+        weeks: {
+          "1": emptyWeek(),
+          "2": emptyWeek(),
+          "3": emptyWeek(),
+          "4": emptyWeek()
+        }
+      };
+    }
+
+    function normalizeState(rawObj) {
+      const base = createDefaultState();
+      if (!rawObj || typeof rawObj !== 'object') return base;
+
+      // Soporta formato v3 con { app, version, state: { currentTab, activeWeek, theme, weeks } }
+      const src = (rawObj.state && typeof rawObj.state === 'object') ? rawObj.state : rawObj;
+
+      base.currentTab = src.currentTab || src.tab || "day1";
+      base.activeWeek = Number(src.activeWeek || src.week || 1) || 1;
+      base.theme = src.theme === 'light' ? 'light' : 'dark';
+
+      ["1", "2", "3", "4"].forEach(wKey => {
+        const wSrc = (src.weeks && src.weeks[wKey]) ? src.weeks[wKey] : {};
+        base.weeks[wKey] = {
+          completedSets: Object.assign({}, wSrc.completedSets || {}),
+          freeWeights: Object.assign({}, wSrc.freeWeights || {}),
+          actualReps: Object.assign({}, wSrc.actualReps || {}),
+          exerciseNotes: Object.assign({}, wSrc.exerciseNotes || {}),
+          neatSteps: wSrc.neatSteps !== undefined ? String(wSrc.neatSteps) : "10000",
+          neatChecks: Object.assign(emptyWeek().neatChecks, wSrc.neatChecks || {})
+        };
+      });
+
+      return base;
+    }
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          return {
-            theme: parsed.theme || 'dark',
-            week: parsed.week || 1,
-            tab: parsed.tab || 'day1',
-            logs: parsed.logs && typeof parsed.logs === 'object' ? parsed.logs : {}
-          };
-        }
+        if (raw) return normalizeState(JSON.parse(raw));
       } catch (e) {}
-      return { theme: 'dark', week: 1, tab: 'day1', logs: {} };
+      return createDefaultState();
     }
 
     let state = loadState();
 
+    function getWeekData() {
+      const k = String(state.activeWeek);
+      if (!state.weeks[k]) state.weeks[k] = emptyWeek();
+      return state.weeks[k];
+    }
+
     function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        app: "Mesociclo 16 Tracker",
+        version: 3,
+        exportedAt: new Date().toISOString(),
+        state
+      }));
     }
 
     function showToast(msg) {
@@ -418,7 +490,7 @@
       window._toastTimeout = setTimeout(() => {
         toast.classList.remove('opacity-100');
         toast.classList.add('opacity-0');
-      }, 1900);
+      }, 2000);
     }
 
     function applyTheme() {
@@ -437,7 +509,7 @@
     function updateWeekButtons() {
       for (let w = 1; w <= 4; w++) {
         const btn = document.getElementById(`btn-week-${w}`);
-        if (w === state.week) {
+        if (w === state.activeWeek) {
           btn.className = 'py-1.5 px-1 rounded-[8px] text-[11px] font-bold transition-all bg-white dark:bg-[#1C1C1E] text-[#007AFF] shadow-xs';
         } else {
           btn.className = 'py-1.5 px-1 rounded-[8px] text-[11px] font-semibold transition-all text-gray-600 dark:text-gray-400';
@@ -449,7 +521,7 @@
       document.querySelectorAll('.nav-tab').forEach(tabBtn => {
         const id = tabBtn.id.replace('tab-', '');
         const pill = tabBtn.querySelector('.tab-pill');
-        if (id === state.tab) {
+        if (id === state.currentTab) {
           tabBtn.classList.add('text-[#007AFF]');
           pill.className = 'tab-pill px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide bg-[#007AFF] text-white';
         } else {
@@ -459,23 +531,28 @@
       });
     }
 
-    function getSetLog(exId, setId) {
-      const key = `w${state.week}_${exId}_${setId}`;
-      return state.logs[key] || { done: false, note: '' };
-    }
-
-    // Actualiza la nota/texto libre sin redibujar toda la pantalla para no perder el foco ni interrumpir la escritura
-    function handleSetNoteInput(exId, setId, value) {
-      const key = `w${state.week}_${exId}_${setId}`;
-      const prev = state.logs[key] || { done: false, note: '' };
-      state.logs[key] = { done: prev.done, note: value };
+    // Guarda texto libre de la serie sin redibujar toda la vista para no perder el foco
+    function handleSetFreeText(setKey, value) {
+      const w = getWeekData();
+      w.freeWeights[setKey] = value;
       saveState();
     }
 
-    function toggleSetDone(exId, setId) {
-      const key = `w${state.week}_${exId}_${setId}`;
-      const prev = state.logs[key] || { done: false, note: '' };
-      state.logs[key] = { done: !prev.done, note: prev.note };
+    function handleSetReps(setKey, value) {
+      const w = getWeekData();
+      w.actualReps[setKey] = value;
+      saveState();
+    }
+
+    function handleExerciseNote(exId, value) {
+      const w = getWeekData();
+      w.exerciseNotes[exId] = value;
+      saveState();
+    }
+
+    function toggleSetDone(setKey) {
+      const w = getWeekData();
+      w.completedSets[setKey] = !w.completedSets[setKey];
       saveState();
       renderContent();
     }
@@ -484,13 +561,14 @@
       updateWeekButtons();
       updateTabButtons();
       const container = document.getElementById('app-content');
+      const w = getWeekData();
 
-      if (state.tab === 'guide') {
+      if (state.currentTab === 'guide') {
         const g = WORKOUT_DATA.guide;
         container.innerHTML = `
           <div class="ios-card p-4 space-y-1">
             <h2 class="text-lg font-bold">${g.title}</h2>
-            <p class="text-xs text-gray-500 dark:text-gray-400">${g.subtitle}</p>
+            <p class="text-xs text-gray-500 dark:text-gray-400">${g.subtitle} · Semana ${state.activeWeek}</p>
           </div>
           ${g.items.map(it => `
             <div class="ios-card p-4 space-y-1.5">
@@ -502,13 +580,18 @@
         return;
       }
 
-      const day = WORKOUT_DATA[state.tab];
+      const day = WORKOUT_DATA[state.currentTab];
       if (!day) return;
 
       const exercisesHtml = day.exercises.map(ex => {
+        const exNoteVal = (w.exerciseNotes[ex.id] || '').replace(/"/g, '&quot;');
+
         const setsHtml = ex.sets.map(s => {
-          const log = getSetLog(ex.id, s.id);
-          const safeNote = (log.note || '').replace(/"/g, '&quot;');
+          const setKey = `${ex.id}_${s.id}`;
+          const isDone = !!w.completedSets[setKey];
+          const freeTextVal = (w.freeWeights[setKey] || '').replace(/"/g, '&quot;');
+          const repsVal = (w.actualReps[setKey] || '').replace(/"/g, '&quot;');
+
           return `
             <div class="ios-subcard p-3 space-y-2">
               <div class="flex items-start justify-between gap-2">
@@ -516,24 +599,34 @@
                   <div class="text-xs font-bold">${s.label} · <span class="text-[#007AFF]">${s.targetText}</span></div>
                   <div class="text-[11px] text-gray-500 dark:text-gray-400">${s.detail}</div>
                 </div>
-                <button type="button" onclick="toggleSetDone('${ex.id}', '${s.id}')" class="px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0 transition ${
-                  log.done
+                <button type="button" onclick="toggleSetDone('${setKey}')" class="px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0 transition ${
+                  isDone
                     ? 'bg-[#34C759] text-white'
                     : 'bg-black/10 dark:bg-white/10 text-gray-700 dark:text-gray-300'
                 }">
-                  ${log.done ? 'Hecho' : 'Marcar'}
+                  ${isDone ? 'Hecho' : 'Marcar'}
                 </button>
               </div>
 
-              <!-- CAJA DE TEXTO LIBRE PERSISTENTE POR SERIE -->
-              <div>
-                <input
-                  type="text"
-                  value="${safeNote}"
-                  placeholder="Anotar peso, reps o notas de esta serie..."
-                  oninput="handleSetNoteInput('${ex.id}', '${s.id}', this.value)"
-                  class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#1C1C1E] border border-black/10 dark:border-white/10 text-xs text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500"
-                />
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <div class="sm:col-span-2">
+                  <input
+                    type="text"
+                    value="${freeTextVal}"
+                    placeholder="Peso / nota libre de serie..."
+                    oninput="handleSetFreeText('${setKey}', this.value)"
+                    class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#1C1C1E] border border-black/10 dark:border-white/10 text-xs text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500"
+                  />
+                </div>
+                <div>
+                  <input
+                    type="text"
+                    value="${repsVal}"
+                    placeholder="Reps reales"
+                    oninput="handleSetReps('${setKey}', this.value)"
+                    class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#1C1C1E] border border-black/10 dark:border-white/10 text-xs text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500"
+                  />
+                </div>
               </div>
             </div>
           `;
@@ -544,11 +637,23 @@
             <div>
               <div class="flex items-center justify-between gap-2">
                 <h3 class="text-base font-bold">${ex.number} · ${ex.name}</h3>
-                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#007AFF]/15 text-[#007AFF]">Sem ${state.week}</span>
+                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#007AFF]/15 text-[#007AFF]">Sem ${state.activeWeek}</span>
               </div>
               <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">${ex.note}</p>
             </div>
+
             <div class="space-y-2">${setsHtml}</div>
+
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-500 dark:text-gray-400 mb-1">Notas del ejercicio</label>
+              <input
+                type="text"
+                value="${exNoteVal}"
+                placeholder="Sensaciones, ajuste de máquina o progresión..."
+                oninput="handleExerciseNote('${ex.id}', this.value)"
+                class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#1C1C1E] border border-black/10 dark:border-white/10 text-xs text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500"
+              />
+            </div>
           </div>
         `;
       }).join('');
@@ -557,7 +662,7 @@
         <div class="ios-card p-4 space-y-1.5">
           <div class="flex items-center justify-between">
             <h2 class="text-lg font-bold">${day.title}</h2>
-            <span class="text-xs font-semibold text-[#007AFF]">Semana ${state.week}</span>
+            <span class="text-xs font-semibold text-[#007AFF]">Semana ${state.activeWeek}</span>
           </div>
           <p class="text-xs text-gray-500 dark:text-gray-400">${day.subtitle}</p>
           <div class="ios-subcard p-2.5 text-[11px] text-gray-600 dark:text-gray-300 mt-2">
@@ -569,13 +674,13 @@
     }
 
     function setActiveWeek(w) {
-      state.week = w;
+      state.activeWeek = w;
       saveState();
       renderContent();
     }
 
     function switchTab(t) {
-      state.tab = t;
+      state.currentTab = t;
       saveState();
       renderContent();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -661,15 +766,15 @@
     }
 
     // =========================================================================
-    // REINICIO Y EXPORTACIÓN
+    // REINICIO Y EXPORTACIÓN / IMPORTACIÓN JSON v3
     // =========================================================================
     function openResetConfirm() {
-      if (state.tab === 'guide') {
+      if (state.currentTab === 'guide') {
         showToast('No hay series que reiniciar en la guía');
         return;
       }
-      const dayTitle = WORKOUT_DATA[state.tab]?.title || 'Día';
-      document.getElementById('reset-modal-title').textContent = `Reiniciar ${dayTitle} (Sem ${state.week})`;
+      const dayTitle = WORKOUT_DATA[state.currentTab]?.title || 'Día';
+      document.getElementById('reset-modal-title').textContent = `Reiniciar ${dayTitle} (Sem ${state.activeWeek})`;
       document.getElementById('reset-modal').classList.remove('hidden');
       document.getElementById('reset-modal').classList.add('flex');
     }
@@ -680,16 +785,20 @@
     }
 
     function confirmResetDay(deleteNotesAndWeights) {
-      const day = WORKOUT_DATA[state.tab];
+      const day = WORKOUT_DATA[state.currentTab];
+      const w = getWeekData();
       if (!day || !day.exercises) return;
 
       day.exercises.forEach(ex => {
+        if (deleteNotesAndWeights) delete w.exerciseNotes[ex.id];
         ex.sets.forEach(s => {
-          const key = `w${state.week}_${ex.id}_${s.id}`;
+          const setKey = `${ex.id}_${s.id}`;
           if (deleteNotesAndWeights) {
-            delete state.logs[key];
-          } else if (state.logs[key]) {
-            state.logs[key].done = false;
+            delete w.completedSets[setKey];
+            delete w.freeWeights[setKey];
+            delete w.actualReps[setKey];
+          } else {
+            delete w.completedSets[setKey];
           }
         });
       });
@@ -701,20 +810,25 @@
     }
 
     function buildWeekSummaryText() {
-      const lines = [`Mesociclo 16 — Semana ${state.week}`];
+      const w = getWeekData();
+      const lines = [`Mesociclo 16 — Semana ${state.activeWeek}`];
       ['day1', 'day2', 'day3', 'day4'].forEach(dKey => {
         const d = WORKOUT_DATA[dKey];
         lines.push(`\n${d.title}:`);
         d.exercises.forEach(ex => {
-          const notes = ex.sets
+          const parts = ex.sets
             .map(s => {
-              const l = getSetLog(ex.id, s.id);
-              const mark = l.done ? '✓' : '·';
-              return l.note ? `${mark} ${s.label}: ${l.note}` : null;
+              const setKey = `${ex.id}_${s.id}`;
+              const mark = w.completedSets[setKey] ? '✓' : '·';
+              const fw = w.freeWeights[setKey] ? `peso:${w.freeWeights[setKey]}` : '';
+              const rp = w.actualReps[setKey] ? `reps:${w.actualReps[setKey]}` : '';
+              const info = [fw, rp].filter(Boolean).join(', ');
+              return (w.completedSets[setKey] || info) ? `${mark} ${s.label}${info ? ` (${info})` : ''}` : null;
             })
             .filter(Boolean);
-          if (notes.length) {
-            lines.push(`  • ${ex.name} (${notes.join(' | ')})`);
+          const exNote = w.exerciseNotes[ex.id] ? ` [Nota: ${w.exerciseNotes[ex.id]}]` : '';
+          if (parts.length || exNote) {
+            lines.push(`  • ${ex.name}: ${parts.join(' | ')}${exNote}`);
           }
         });
       });
@@ -739,11 +853,18 @@
     }
 
     function downloadJSONBackup() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const payload = {
+        app: "Mesociclo 16 Tracker",
+        version: 3,
+        exportedAt: new Date().toISOString(),
+        state
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
+      const dateStr = new Date().toISOString().slice(0, 10);
       a.href = url;
-      a.download = `mesociclo16_backup_sem${state.week}.json`;
+      a.download = `Backup_Mesociclo16_${dateStr}.json`;
       a.click();
       URL.revokeObjectURL(url);
       showToast('Backup JSON descargado');
@@ -756,17 +877,22 @@
       reader.onload = () => {
         try {
           const imported = JSON.parse(reader.result);
-          if (imported && typeof imported === 'object') {
-            state = Object.assign({ theme: 'dark', week: 1, tab: 'day1', logs: {} }, imported);
-            saveState();
-            applyTheme();
-            renderContent();
-            closeExportModal();
-            showToast('Backup restaurado');
-          }
+          state = normalizeState(imported);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            app: "Mesociclo 16 Tracker",
+            version: 3,
+            exportedAt: new Date().toISOString(),
+            state
+          }));
+          applyTheme();
+          updateTimerUI();
+          renderContent();
+          closeExportModal();
+          showToast('Copia restaurada correctamente');
         } catch (e) {
           showToast('Archivo JSON no válido');
         }
+        event.target.value = '';
       };
       reader.readAsText(file);
     }
