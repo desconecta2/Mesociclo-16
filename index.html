@@ -1,228 +1,15 @@
-<!DOCTYPE html>
-<html lang="es" class="dark">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Mesociclo 16 — Entrenamiento 4 Semanas</title>
-
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Mesociclo 16" />
-  <meta name="theme-color" content="#000000" id="theme-meta" />
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', 'Inter', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
-
-  <style>
-    :root {
-      --bg-app: #F2F2F7;
-      --bg-card: #FFFFFF;
-      --bg-subcard: #F2F2F7;
-      --bg-nav: rgba(242, 242, 247, 0.95);
-      --border-subtle: rgba(0, 0, 0, 0.08);
-      --text-primary: #1C1C1E;
-      --text-secondary: #6E6E73;
-    }
-    html.dark {
-      --bg-app: #000000;
-      --bg-card: #1C1C1E;
-      --bg-subcard: #2C2C2E;
-      --bg-nav: rgba(28, 28, 30, 0.95);
-      --border-subtle: rgba(255, 255, 255, 0.12);
-      --text-primary: #F5F5F7;
-      --text-secondary: #98989D;
-    }
-
-    body {
-      background-color: var(--bg-app);
-      color: var(--text-primary);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif;
-      -webkit-tap-highlight-color: transparent;
-      padding-top: env(safe-area-inset-top);
-      padding-bottom: calc(184px + env(safe-area-inset-bottom));
-      overscroll-behavior-y: none;
-    }
-
-    .ios-nav-blur {
-      background: var(--bg-nav);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-    }
-
-    .ios-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-    }
-
-    .ios-subcard {
-      background-color: var(--bg-subcard);
-      border-radius: 12px;
-    }
-
-    input:focus, textarea:focus {
-      outline: none;
-    }
-  </style>
-</head>
-<body class="antialiased selection:bg-[#007AFF]/20">
-
-  <!-- BARRA SUPERIOR FIJA -->
-  <header class="sticky top-0 z-30 ios-nav-blur border-b border-black/10 dark:border-white/10 px-4 pt-3 pb-3">
-    <div class="max-w-xl mx-auto space-y-2.5">
-      <div class="flex items-center justify-between gap-2">
-        <div>
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#007AFF]">Ciclo 4 Semanas · Doble Back-Off</p>
-          <h1 class="text-xl sm:text-2xl font-bold tracking-tight leading-tight">Mesociclo 16</h1>
-        </div>
-
-        <div class="flex items-center gap-1.5">
-          <button type="button" onclick="toggleTheme()" id="btn-theme" class="px-2.5 py-1.5 rounded-full ios-card text-[11px] font-semibold text-gray-600 dark:text-gray-300 active:scale-95 transition">
-            Claro
-          </button>
-          <button type="button" onclick="openExportModal()" class="px-3 py-1.5 rounded-full bg-[#007AFF] text-white text-[11px] font-semibold active:scale-95 transition">
-            Exportar / Datos
-          </button>
-          <button type="button" onclick="openResetConfirm()" class="px-2.5 py-1.5 rounded-full ios-card text-[11px] font-semibold text-[#FF3B30] active:scale-95 transition">
-            Reiniciar
-          </button>
-        </div>
-      </div>
-
-      <!-- SEGMENTED CONTROL DE 4 SEMANAS -->
-      <div class="bg-[#E5E5EA] dark:bg-[#2C2C2E] p-0.5 rounded-[10px] grid grid-cols-4 gap-0.5">
-        <button type="button" id="btn-week-1" onclick="setActiveWeek(1)" class="py-1.5 px-1 rounded-[8px] text-[11px] font-semibold transition-all">Semana 1</button>
-        <button type="button" id="btn-week-2" onclick="setActiveWeek(2)" class="py-1.5 px-1 rounded-[8px] text-[11px] font-semibold transition-all">Semana 2</button>
-        <button type="button" id="btn-week-3" onclick="setActiveWeek(3)" class="py-1.5 px-1 rounded-[8px] text-[11px] font-semibold transition-all">Semana 3</button>
-        <button type="button" id="btn-week-4" onclick="setActiveWeek(4)" class="py-1.5 px-1 rounded-[8px] text-[11px] font-semibold transition-all">S4 Descarga</button>
-      </div>
-    </div>
-  </header>
-
-  <!-- CONTENIDO PRINCIPAL -->
-  <main id="app-content" class="max-w-xl mx-auto px-4 pt-4 space-y-4"></main>
-
-  <!-- TEMPORIZADOR SIEMPRE FIJO AL PIE DE LA VISTA -->
-  <div id="rest-timer-bar" class="fixed left-0 right-0 z-40 px-3" style="bottom: calc(62px + env(safe-area-inset-bottom));">
-    <div class="max-w-xl mx-auto ios-nav-blur border border-black/15 dark:border-white/15 rounded-2xl p-2.5 shadow-xl flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 pl-1">
-        <div id="timer-pulse" class="w-2.5 h-2.5 rounded-full bg-gray-400 transition-colors"></div>
-        <div>
-          <div class="text-[10px] font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 leading-none">Descanso</div>
-          <div id="timer-display" class="text-xl font-bold font-mono tracking-tight leading-tight">01:00</div>
-        </div>
-      </div>
-
-      <div id="timer-presets" class="flex items-center gap-1.5">
-        <button type="button" onclick="startTimer(60)" class="px-2.5 py-1.5 rounded-xl bg-[#007AFF]/15 active:scale-95 text-xs font-bold text-[#007AFF] transition">1:00</button>
-        <button type="button" onclick="startTimer(90)" class="px-2.5 py-1.5 rounded-xl ios-subcard active:scale-95 text-xs font-semibold transition">1:30</button>
-        <button type="button" onclick="startTimer(120)" class="px-2.5 py-1.5 rounded-xl ios-subcard active:scale-95 text-xs font-semibold transition">2:00</button>
-      </div>
-
-      <div id="timer-controls" class="hidden items-center gap-1.5">
-        <button type="button" onclick="addTimerSeconds(15)" class="px-2.5 py-1.5 rounded-xl ios-subcard active:scale-95 text-xs font-semibold transition">+15s</button>
-        <button type="button" id="btn-pause-resume" onclick="togglePauseTimer()" class="px-3 py-1.5 rounded-xl bg-[#FF9500]/15 text-[#FF9500] active:scale-95 text-xs font-bold transition">Pausar</button>
-        <button type="button" onclick="resetTimer()" class="px-2.5 py-1.5 rounded-xl ios-subcard text-[#FF3B30] active:scale-95 text-xs font-semibold transition">Parar</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- TAB BAR INFERIOR -->
-  <nav class="fixed bottom-0 left-0 right-0 z-40 ios-nav-blur border-t border-black/10 dark:border-white/10 px-1.5 pt-1.5" style="padding-bottom: max(6px, env(safe-area-inset-bottom));">
-    <div class="max-w-xl mx-auto grid grid-cols-5 gap-1">
-      <button type="button" onclick="switchTab('day1')" id="tab-day1" class="nav-tab flex flex-col items-center justify-center py-1 rounded-xl transition active:scale-95">
-        <span class="tab-pill px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide">D1</span>
-        <span class="text-[10px] font-medium mt-0.5">Espalda</span>
-      </button>
-      <button type="button" onclick="switchTab('day2')" id="tab-day2" class="nav-tab flex flex-col items-center justify-center py-1 rounded-xl transition active:scale-95">
-        <span class="tab-pill px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide">D2</span>
-        <span class="text-[10px] font-medium mt-0.5">Pecho</span>
-      </button>
-      <button type="button" onclick="switchTab('day3')" id="tab-day3" class="nav-tab flex flex-col items-center justify-center py-1 rounded-xl transition active:scale-95">
-        <span class="tab-pill px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide">D3</span>
-        <span class="text-[10px] font-medium mt-0.5">Pierna</span>
-      </button>
-      <button type="button" onclick="switchTab('day4')" id="tab-day4" class="nav-tab flex flex-col items-center justify-center py-1 rounded-xl transition active:scale-95">
-        <span class="tab-pill px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide">D4</span>
-        <span class="text-[10px] font-medium mt-0.5">Hombro</span>
-      </button>
-      <button type="button" onclick="switchTab('guide')" id="tab-guide" class="nav-tab flex flex-col items-center justify-center py-1 rounded-xl transition active:scale-95">
-        <span class="tab-pill px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide">GUÍA</span>
-        <span class="text-[10px] font-medium mt-0.5">NEAT</span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- MODAL EXPORTAR / DATOS -->
-  <div id="export-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/50 p-4">
-    <div class="ios-card max-w-md w-full p-5 space-y-4 shadow-2xl max-h-[88vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b border-black/10 dark:border-white/10 pb-3">
-        <div>
-          <h3 class="text-base font-bold">Exportar Datos y Backup</h3>
-          <p class="text-xs text-gray-500 dark:text-gray-400">Semana activa y respaldo completo (v3)</p>
-        </div>
-        <button type="button" onclick="closeExportModal()" class="px-3 py-1 rounded-full ios-subcard text-xs font-semibold">Cerrar</button>
-      </div>
-
-      <div class="ios-subcard p-3.5 space-y-2">
-        <div class="flex items-center justify-between">
-          <div class="text-xs font-bold">Resumen de la Semana Activa</div>
-          <button type="button" onclick="copyActiveWeekSummary()" class="px-3 py-1.5 rounded-xl bg-[#007AFF] text-white text-xs font-semibold">Copiar</button>
-        </div>
-        <textarea id="export-preview-text" rows="5" readonly class="w-full p-2.5 rounded-xl bg-white dark:bg-[#1C1C1E] border border-black/10 dark:border-white/10 text-[11px] font-mono"></textarea>
-      </div>
-
-      <div class="grid grid-cols-2 gap-2">
-        <button type="button" onclick="downloadJSONBackup()" class="py-2.5 px-3 rounded-xl bg-[#007AFF] text-white text-xs font-semibold">Exportar JSON</button>
-        <button type="button" onclick="triggerJSONImport()" class="py-2.5 px-3 rounded-xl ios-subcard text-xs font-semibold text-center active:scale-95 transition">
-          Importar JSON
-        </button>
-        <input type="file" id="json-file-input" accept=".json,application/json,*/*" onchange="handleJSONFileChange(this)" class="sr-only" />
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL REINICIAR DÍA -->
-  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
-    <div class="ios-card max-w-sm w-full p-6 space-y-4 shadow-2xl text-center">
-      <h3 id="reset-modal-title" class="text-lg font-bold">Reiniciar día</h3>
-      <p class="text-xs text-gray-500 dark:text-gray-400">¿Qué deseas reiniciar en esta semana?</p>
-      <div class="space-y-2">
-        <button type="button" onclick="confirmResetDay(false)" class="w-full py-3 rounded-2xl bg-[#007AFF] text-white font-semibold text-sm">Solo desmarcar series completadas</button>
-        <button type="button" onclick="confirmResetDay(true)" class="w-full py-3 rounded-2xl bg-[#FF3B30]/15 text-[#FF3B30] font-semibold text-sm">Borrar checks, pesos, reps y notas de hoy</button>
-        <button type="button" onclick="closeResetConfirm()" class="w-full py-2 text-xs text-gray-500">Cancelar</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- TOAST -->
-  <div id="toast" class="fixed top-28 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300">
-    <div id="toast-msg" class="px-4 py-2 rounded-full bg-black/90 dark:bg-white/95 text-white dark:text-black font-semibold text-xs shadow-lg"></div>
-  </div>
-
-  <script>
+<script>
     const WORKOUT_DATA = {
       day1: {
         title: "Día 1: Espalda",
         subtitle: "Movilidad hombros - codos - muñecas | Calentamiento rotadores · Descanso 2:00 - 2:30",
-        deloadNote: "Semana 4 (Descarga): Dominadas 2×8 corporal (RIR 3). Resto: 1 back-off × 8 reps (RIR 3) a 75 kg (30 kg en pull over).",
+        deloadNote: "Semana 4 (Descarga): Dominadas 2x8 corporal (RIR 3). Resto: 1 back-off x 8 reps (RIR 3) a 75 kg (30 kg en pull over).",
         exercises: [
           {
             id: "d1_e1", number: "1º", name: "Dominadas",
-            note: "A: escapulares (1s parada arriba) · B: fuerza agarre supino (+2,5 kg) · C: back-off corporal · S4: 2×8 corporal (RIR 3).",
+            note: "A: escapulares (1s parada arriba) · B: fuerza agarre supino (+2,5 kg) · C: back-off corporal · S4: 2x8 corporal (RIR 3).",
             sets: [
-              { id: "s1", label: "Parte A · Escapulares", detail: "1 serie × 6 reps (1s parada arriba, retracción escapular)", targetText: "Corporal", defaultReps: "6" },
+              { id: "s1", label: "Parte A · Escapulares", detail: "1 serie x 6 reps (1s parada arriba, retracción escapular)", targetText: "Corporal", defaultReps: "6" },
               { id: "s2", label: "Parte B · Fuerza 1", detail: "Agarre supino · 6-7 reps (+2,5 kg lastre)", targetText: "12,5 kg", defaultReps: "6-7" },
               { id: "s3", label: "Parte B · Fuerza 2", detail: "Agarre supino · 6-7 reps (+2,5 kg lastre)", targetText: "12,5 kg", defaultReps: "6-7" },
               { id: "s4", label: "Parte C · Back-Off 1", detail: "Peso corporal · 10-12 reps", targetText: "Corporal", defaultReps: "10-12" },
@@ -231,7 +18,7 @@
           },
           {
             id: "d1_e2", number: "2º", name: "Jalón Abierto (barra larga) al Pecho / en Máquina",
-            note: "1s parada en pico de máxima contracción · S4 descarga: 1 back-off 75 kg × 8 reps (RIR 3).",
+            note: "1s parada en pico de máxima contracción · S4 descarga: 1 back-off 75 kg x 8 reps (RIR 3).",
             sets: [
               { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "65 kg", defaultReps: "10" },
               { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "80 kg", defaultReps: "8" },
@@ -242,7 +29,7 @@
           },
           {
             id: "d1_e3", number: "3º", name: "Remo Gironda / Remo Cerrado Polea Baja",
-            note: "1s parada en pico de máxima contracción · S4 descarga: 1 back-off 75 kg × 8 reps (RIR 3).",
+            note: "1s parada en pico de máxima contracción · S4 descarga: 1 back-off 75 kg x 8 reps (RIR 3).",
             sets: [
               { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "65 kg", defaultReps: "10" },
               { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "80 kg", defaultReps: "8" },
@@ -253,7 +40,7 @@
           },
           {
             id: "d1_e4", number: "4º", name: "Jalón Cerrado Polea Alta",
-            note: "1s parada en pico de máxima contracción · S4 descarga: 1 back-off 75 kg × 8 reps (RIR 3).",
+            note: "1s parada en pico de máxima contracción · S4 descarga: 1 back-off 75 kg x 8 reps (RIR 3).",
             sets: [
               { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "65 kg", defaultReps: "10" },
               { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "80 kg", defaultReps: "8" },
@@ -264,7 +51,7 @@
           },
           {
             id: "d1_e5", number: "5º", name: "Pull Over con Cuerda / Barra en Polea Alta",
-            note: "2s parada en pico de máxima contracción · S4 descarga: 1 back-off 30 kg × 8 reps (RIR 3).",
+            note: "2s parada en pico de máxima contracción · S4 descarga: 1 back-off 30 kg x 8 reps (RIR 3).",
             sets: [
               { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "27,5 kg", defaultReps: "10" },
               { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "35 kg", defaultReps: "8" },
@@ -278,11 +65,11 @@
       day2: {
         title: "Día 2: Pecho + Tríceps",
         subtitle: "Movilidad hombros - codos - muñecas | Calentamiento rotadores · Descanso 2:00 - 2:30",
-        deloadNote: "Semana 4 (Descarga): 1 back-off × 8 reps (RIR 3) a 70 / 65 / 14 / 25 / 30 kg según ejercicio.",
+        deloadNote: "Semana 4 (Descarga): 1 back-off x 8 reps (RIR 3) a 70 / 65 / 14 / 25 / 30 kg según ejercicio.",
         exercises: [
           {
             id: "d2_e1", number: "1º", name: "Press Pecho en Máquina Hammer",
-            note: "Sobrecarga progresiva (+2,5-5 kg) · S4 descarga: 1 back-off 70 kg × 8 reps (RIR 3).",
+            note: "Sobrecarga progresiva (+2,5-5 kg) · S4 descarga: 1 back-off 70 kg x 8 reps (RIR 3).",
             sets: [
               { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "62,5 kg", defaultReps: "10" },
               { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "75 kg", defaultReps: "8" },
@@ -293,9 +80,232 @@
           },
           {
             id: "d2_e2", number: "2º", name: "Press Pecho Superior en Máquina",
-            note: "1s parada en pico de máxima contracción · S4 descarga: 1 back-off 65 kg × 8 reps (RIR 3).",
+            note: "1s parada en pico de máxima contracción · S4 descarga: 1 back-off 65 kg x 8 reps (RIR 3).",
             sets: [
               { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "57,5 kg", defaultReps: "10" },
               { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "70 kg", defaultReps: "8" },
               { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps · 1s parada pico (+2,5-5 kg)", targetText: "82,5 - 85 kg", defaultReps: "6-7" },
-              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR 1-2", targetText: "72,5 kg", defaultReps: "8-10" },
+              { id: "s5", label: "Back-Off 2", detail: "7-9 reps RIR 1", targetText: "70 - 72,5 kg", defaultReps: "7-9" }
+            ]
+          },
+          {
+            id: "d2_e3", number: "3º", name: "Aperturas con Mancuernas",
+            note: "2s parada en pico de máxima contracción · S4 descarga: 1 back-off 14 kg x 8 reps (RIR 3).",
+            sets: [
+              { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "14 kg", defaultReps: "10" },
+              { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "18 kg", defaultReps: "8" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-8 reps · 2s parada pico (consolidar 22 o subir 24)", targetText: "22 - 24 kg", defaultReps: "6-8" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR 1-2", targetText: "18 kg", defaultReps: "8-10" },
+              { id: "s5", label: "Back-Off 2", detail: "7-9 reps RIR 1", targetText: "16 - 18 kg", defaultReps: "7-9" }
+            ]
+          },
+          {
+            id: "d2_e4", number: "4º", name: "Press Francés con Barra Z",
+            note: "3s de bajada excéntrica · S4 descarga: 1 back-off 25 kg x 8 reps (RIR 3).",
+            sets: [
+              { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "25 kg", defaultReps: "10" },
+              { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "30 kg", defaultReps: "8" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps · 3s excéntrica (+2,5 kg)", targetText: "32,5 - 37,5 kg", defaultReps: "6-7" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR 1-2", targetText: "30 kg", defaultReps: "8-10" },
+              { id: "s5", label: "Back-Off 2", detail: "7-9 reps RIR 1", targetText: "27,5 - 30 kg", defaultReps: "7-9" }
+            ]
+          },
+          {
+            id: "d2_e5", number: "5º", name: "Extensión de Codo con Barra en Polea",
+            note: "2s parada en pico de máxima contracción · S4 descarga: 1 back-off 30 kg x 8 reps (RIR 3).",
+            sets: [
+              { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "30 kg", defaultReps: "10" },
+              { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "37,5 kg", defaultReps: "8" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps · 2s parada pico (+1,25-2,5 kg)", targetText: "41,25 - 42,5 kg", defaultReps: "6-7" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR 1-2", targetText: "37,5 kg", defaultReps: "8-10" },
+              { id: "s5", label: "Back-Off 2", detail: "7-9 reps RIR 1", targetText: "35 - 37,5 kg", defaultReps: "7-9" }
+            ]
+          }
+        ]
+      },
+      day3: {
+        title: "Día 3: Tren Inferior",
+        subtitle: "Movilidad articular de la cadera · Descanso 2:00 - 2:30",
+        deloadNote: "Semana 4 (Descarga): 1 back-off x 8 reps (RIR 3) a 70 / 115 / 165 / 65 / 80 / 47,5 / 47,5 kg.",
+        exercises: [
+          {
+            id: "d3_e1", number: "1º", name: "Sentadilla Búlgara en Multipower",
+            note: "Sobrecarga progresiva (+2,5-5 kg) · S4 descarga: 1 back-off 70 kg x 8 reps (RIR 3).",
+            sets: [
+              { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "60 kg", defaultReps: "10" },
+              { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "72,5 kg", defaultReps: "8" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps (+2,5-5 kg)", targetText: "82,5 - 85 kg", defaultReps: "6-7" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR 1-2", targetText: "77,5 - 80 kg", defaultReps: "8-10" },
+              { id: "s5", label: "Back-Off 2", detail: "7-9 reps RIR 1", targetText: "75 - 77,5 kg", defaultReps: "7-9" }
+            ]
+          },
+          {
+            id: "d3_e2", number: "2º", name: "Peso Muerto Rumano con Barra",
+            note: "Sobrecarga progresiva (+2,5-5 kg) · S4 descarga: 1 back-off 115 kg x 8 reps (RIR 3).",
+            sets: [
+              { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "100 kg", defaultReps: "10" },
+              { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "125 kg", defaultReps: "8" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps (+2,5-5 kg)", targetText: "142,5 - 145 kg", defaultReps: "6-7" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR 1-2", targetText: "130 - 132,5 kg", defaultReps: "8-10" },
+              { id: "s5", label: "Back-Off 2", detail: "7-9 reps RIR 1", targetText: "127,5 - 130 kg", defaultReps: "7-9" }
+            ]
+          },
+          {
+            id: "d3_e3", number: "3º", name: "Prensa Inclinada 45º a Dos Piernas",
+            note: "Objetivo subir a 225 kg (+5 kg) · S4 descarga: 1 back-off 165 kg x 8 reps (RIR 3).",
+            sets: [
+              { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "155 kg", defaultReps: "10" },
+              { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "190 kg", defaultReps: "8" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps (+5 kg)", targetText: "225 kg", defaultReps: "6-7" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR 1-2", targetText: "190 kg", defaultReps: "8-10" },
+              { id: "s5", label: "Back-Off 2", detail: "7-9 reps RIR 1", targetText: "185 - 190 kg", defaultReps: "7-9" }
+            ]
+          },
+          {
+            id: "d3_e4", number: "4º", name: "Prensa Horizontal a Una Pierna",
+            note: "Objetivo subir a 85 kg · S4 descarga: 1 back-off 65 kg x 8 reps (RIR 3).",
+            sets: [
+              { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "60 kg", defaultReps: "10" },
+              { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "72,5 kg", defaultReps: "8" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps", targetText: "85 kg", defaultReps: "6-7" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR 1-2", targetText: "75 kg", defaultReps: "8-10" },
+              { id: "s5", label: "Back-Off 2", detail: "7-9 reps RIR 1", targetText: "72,5 - 75 kg", defaultReps: "7-9" }
+            ]
+          },
+          {
+            id: "d3_e5", number: "5º", name: "Hip Thrust en Máquina Hammer",
+            note: "2s parada en pico de máxima contracción · S4 descarga: 1 back-off 80 kg x 8 reps (RIR 3).",
+            sets: [
+              { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "72,5 kg", defaultReps: "10" },
+              { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "90 kg", defaultReps: "8" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps · 2s parada pico (+2,5-5 kg)", targetText: "102,5 - 105 kg", defaultReps: "6-7" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR 1-2", targetText: "90 kg", defaultReps: "8-10" },
+              { id: "s5", label: "Back-Off 2", detail: "7-9 reps RIR 1", targetText: "87,5 - 90 kg", defaultReps: "7-9" }
+            ]
+          },
+          {
+            id: "d3_e6", number: "6º", name: "Extensión de Cuádriceps",
+            note: "2s parada en pico de máxima contracción · S4 descarga: 1 back-off 47,5 kg x 8 reps (RIR 3).",
+            sets: [
+              { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "42,5 kg", defaultReps: "10" },
+              { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "52,5 kg", defaultReps: "8" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps · 2s parada pico", targetText: "60 - 62,5 kg", defaultReps: "6-7" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR 1-2", targetText: "55 kg", defaultReps: "8-10" },
+              { id: "s5", label: "Back-Off 2", detail: "7-9 reps RIR 1", targetText: "52,5 - 55 kg", defaultReps: "7-9" }
+            ]
+          },
+          {
+            id: "d3_e7", number: "7º", name: "Curl Femoral a Dos Piernas",
+            note: "2s parada en pico de máxima contracción · S4 descarga: 1 back-off 47,5 kg x 8 reps (RIR 3).",
+            sets: [
+              { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "42,5 kg", defaultReps: "10" },
+              { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "52,5 kg", defaultReps: "8" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps · 2s parada pico", targetText: "60 - 62,5 kg", defaultReps: "6-7" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR 1-2", targetText: "55 kg", defaultReps: "8-10" },
+              { id: "s5", label: "Back-Off 2", detail: "7-9 reps RIR 1", targetText: "52,5 - 55 kg", defaultReps: "7-9" }
+            ]
+          }
+        ]
+      },
+      day4: {
+        title: "Día 4: Hombro + Bíceps + Abdomen-Lumbar",
+        subtitle: "Movilidad hombros - codos - muñecas | Rotadores · Descanso 2:00 - 2:30 (1:00 en Abdomen-Lumbar)",
+        deloadNote: "Semana 4 (Descarga): 1 back-off x 8 reps (RIR 3) según ejercicio.",
+        exercises: [
+          {
+            id: "d4_e1", number: "1º", name: "Press Landmine Unilateral",
+            note: "Empezar siempre con el brazo izquierdo · S4 descarga: 1 back-off 15-17,5 kg x 8 reps (RIR 3).",
+            sets: [
+              { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "17,5 kg", defaultReps: "10" },
+              { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "21,25 kg", defaultReps: "8" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps con ambos brazos", targetText: "25 kg", defaultReps: "6-7" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR 1-2", targetText: "20 kg", defaultReps: "8-10" }
+            ]
+          },
+          {
+            id: "d4_e2", number: "2º", name: "Press Hombro con Mancuernas (Agarre Neutro / 30º)",
+            note: "Posicionamiento menos lesivo para manguito rotador · S4 descarga: 1 back-off 16 kg x 8 reps (RIR 3).",
+            sets: [
+              { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "16 kg", defaultReps: "10" },
+              { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "20 kg", defaultReps: "8" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-8 reps (consolidar 22 o subir 24)", targetText: "22 - 24 kg", defaultReps: "6-8" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR 1-2", targetText: "18 - 20 kg", defaultReps: "8-10" }
+            ]
+          },
+          {
+            id: "d4_e3", number: "3º", name: "Elevaciones Laterales con Mancuernas Rango Completo",
+            note: "1s parada en pico · 1 back-off para proteger supraespinoso · S4 descarga: 14 kg x 8 reps (RIR 3).",
+            sets: [
+              { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "14 kg", defaultReps: "10" },
+              { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "17 kg", defaultReps: "8" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-8 reps · 1s parada pico (consolidar 20 o subir 22)", targetText: "20 - 22 kg", defaultReps: "6-8" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR 1-2", targetText: "17 - 18 kg", defaultReps: "8-10" }
+            ]
+          },
+          {
+            id: "d4_e4", number: "4º", name: "Deltoides Posterior en Máquina",
+            note: "2s parada en pico · S4 descarga: 1 back-off 17,5 kg x 8 reps (RIR 3).",
+            sets: [
+              { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "17,5 kg", defaultReps: "10" },
+              { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "22,5 kg", defaultReps: "8" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps · 2s parada pico (+2,5 kg)", targetText: "27,5 kg", defaultReps: "6-7" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR 1-2", targetText: "22,5 kg", defaultReps: "8-10" },
+              { id: "s5", label: "Back-Off 2", detail: "7-9 reps RIR 1", targetText: "20 - 22,5 kg", defaultReps: "7-9" }
+            ]
+          },
+          {
+            id: "d4_e5", number: "5º", name: "Superserie: Elevaciones Laterales en Máquina + Frontales",
+            note: "2s parada arriba · S4 descarga: Laterales 6,25 kg + Frontales 10-12 kg x 8 reps (RIR 3).",
+            sets: [
+              { id: "s1", label: "Aprox 1", detail: "10 reps · Lat 7,5 kg / Front 14 kg", targetText: "7,5 / 14 kg", defaultReps: "10" },
+              { id: "s2", label: "Aprox 2", detail: "8 reps · Lat 8,75 kg / Front 15-16 kg", targetText: "8,75 / 15-16 kg", defaultReps: "8" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps · 2s parada arriba", targetText: "Lat 11,25-12,5 / Front 20 kg", defaultReps: "6-7" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR 1-2", targetText: "Lat 8,75 / Front 15-16 kg", defaultReps: "8-10" }
+            ]
+          },
+          {
+            id: "d4_e6", number: "6º", name: "Curl de Bíceps con Barra Z en Banco Scott",
+            note: "Sobrecarga progresiva (+1,25-2,5 kg) · S4 descarga: 1 back-off 27,5 kg x 8 reps (RIR 3).",
+            sets: [
+              { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "30 kg", defaultReps: "10" },
+              { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "37,5 kg", defaultReps: "8" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps (+1,25-2,5 kg)", targetText: "41,25 - 42,5 kg", defaultReps: "6-7" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR 1-2", targetText: "35 kg", defaultReps: "8-10" },
+              { id: "s5", label: "Back-Off 2", detail: "7-9 reps RIR 1", targetText: "32,5 - 35 kg", defaultReps: "7-9" }
+            ]
+          },
+          {
+            id: "d4_core1", number: "CORE 1", name: "Crunch Abdominal en Máquina (4 series)",
+            note: "Descanso 1 min · 2s parada en pico subiendo peso hasta 70-72,5 kg en la serie final.",
+            sets: [
+              { id: "s1", label: "Serie 1", detail: "10 reps · 2s parada pico", targetText: "Progresivo", defaultReps: "10" },
+              { id: "s2", label: "Serie 2", detail: "8 reps · 2s parada pico", targetText: "Progresivo", defaultReps: "8" },
+              { id: "s3", label: "Serie 3", detail: "6 reps · 2s parada pico", targetText: "Progresivo", defaultReps: "6" },
+              { id: "s4", label: "Serie 4 Final", detail: "6 reps · 2s parada pico", targetText: "70 - 72,5 kg", defaultReps: "6" }
+            ]
+          },
+          {
+            id: "d4_core2", number: "CORE 2", name: "Elevaciones de Piernas en Barra + Planchas + Lumbar",
+            note: "Descanso 1 min · Transverso activo (cremallera del pubis al esternón).",
+            sets: [
+              { id: "s1", label: "Piernas en barra", detail: "1 serie avanzada (pies a barra) + 2 series (rodillas al pecho)", targetText: "10-12 / 15 reps", defaultReps: "10-12 / 15" },
+              { id: "s2", label: "Plancha lateral rot. interna", detail: "3 series por cada lado", targetText: "3 x 12/lado", defaultReps: "12" },
+              { id: "s3", label: "Plancha 4 apoyos despl.", detail: "3 series con desplazamiento controlado", targetText: "3 x 12 despl.", defaultReps: "12" },
+              { id: "s4", label: "Extensión lumbar en banco", detail: "3 series (10-8-8) subiendo peso y manteniendo 20-22,5 kg en 2 finales", targetText: "20 - 22,5 kg", defaultReps: "10-8-8" }
+            ]
+          }
+        ]
+      },
+      guide: {
+        title: "Guía, Estructura y NEAT",
+        subtitle: "Progresión Mesociclo 16, descarga y recuperación semanal",
+        items: [
+          { title: "Doble Back-Off Set y Aproximación", text: "2 series de aproximación (10 y 8 reps) + Serie 3 efectiva (6-7 reps) + dos Back-Off sets (8-10 reps RIR 1-2 y 7-9 reps RIR 1). Incremento de +1,25-2,5 kg en tracción/empuje/brazos y +2,5-5 kg en multiarticulares principales de tren inferior." },
+          { title: "NEAT / Media de pasos", text: "Objetivo: 10.000 pasos diarios." },
+          { title: "Descarga miofascial y flexibilidad", text: "Dedicar tiempo varias veces a la semana a estirar y usar foam roller / rodillo / pistola de masaje." },
+          { title: "Trabajo hipopresivo", text: "Al menos 2-3 veces por semana dedicar 5 minutos a realizar hipopresivos." }
+        ]
+      }
+    };
+  </script>
