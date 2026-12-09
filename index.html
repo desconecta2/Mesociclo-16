@@ -83,7 +83,7 @@
     <div class="max-w-xl mx-auto space-y-2.5">
       <div class="flex items-center justify-between gap-2">
         <div>
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#007AFF]">Ciclo 4 Semanas · Hipertrofia</p>
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#007AFF]">Ciclo 4 Semanas · Doble Back-Off</p>
           <h1 class="text-xl sm:text-2xl font-bold tracking-tight leading-tight">Mesociclo 16</h1>
         </div>
 
@@ -215,170 +215,87 @@
     const WORKOUT_DATA = {
       day1: {
         title: "Día 1: Espalda",
-        subtitle: "Tracción vertical, horizontal y aislamiento dorsal",
-        warmup: "Movilidad de hombros - codos - muñecas | Calentamiento de rotadores",
+        subtitle: "Movilidad hombros - codos - muñecas | Calentamiento rotadores · Descanso 2:00 - 2:30",
+        deloadNote: "Semana 4 (Descarga): Dominadas 2×8 corporal (RIR 3). Resto: 1 back-off × 8 reps (RIR 3) a 75 kg (30 kg en pull over).",
         exercises: [
           {
             id: "d1_e1", number: "1º", name: "Dominadas",
-            note: "Parte A escapulares + Parte B fuerza supino + Parte C back-off.",
+            note: "A: escapulares (1s parada arriba) · B: fuerza agarre supino (+2,5 kg) · C: back-off corporal · S4: 2×8 corporal (RIR 3).",
             sets: [
-              { id: "s1", label: "Parte A · Escapulares", detail: "1 serie × 6 reps (1s parada arriba)", targetText: "Corporal", defaultReps: "6" },
-              { id: "s2", label: "Parte B · Fuerza 1", detail: "Agarre supino · 6-7 reps", targetText: "12,5 kg", defaultReps: "6-7" },
-              { id: "s3", label: "Parte B · Fuerza 2", detail: "Agarre supino · 6-7 reps", targetText: "12,5 kg", defaultReps: "6-7" },
+              { id: "s1", label: "Parte A · Escapulares", detail: "1 serie × 6 reps (1s parada arriba, retracción escapular)", targetText: "Corporal", defaultReps: "6" },
+              { id: "s2", label: "Parte B · Fuerza 1", detail: "Agarre supino · 6-7 reps (+2,5 kg lastre)", targetText: "12,5 kg", defaultReps: "6-7" },
+              { id: "s3", label: "Parte B · Fuerza 2", detail: "Agarre supino · 6-7 reps (+2,5 kg lastre)", targetText: "12,5 kg", defaultReps: "6-7" },
               { id: "s4", label: "Parte C · Back-Off 1", detail: "Peso corporal · 10-12 reps", targetText: "Corporal", defaultReps: "10-12" },
               { id: "s5", label: "Parte C · Back-Off 2", detail: "Peso corporal · 10-12 reps", targetText: "Corporal", defaultReps: "10-12" }
             ]
           },
           {
-            id: "d1_e2", number: "2º", name: "Jalón Abierto al Pecho / Máquina",
-            note: "1 segundo de parada en máxima contracción.",
+            id: "d1_e2", number: "2º", name: "Jalón Abierto (barra larga) al Pecho / en Máquina",
+            note: "1s parada en pico de máxima contracción · S4 descarga: 1 back-off 75 kg × 8 reps (RIR 3).",
             sets: [
-              { id: "s1", label: "Aprox 1", detail: "10 reps", targetText: "65 kg", defaultReps: "10" },
-              { id: "s2", label: "Aprox 2", detail: "8 reps", targetText: "80 kg", defaultReps: "8" },
-              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps · 1s parada", targetText: "92,5 kg", defaultReps: "6-7" },
-              { id: "s4", label: "Back-Off 1", detail: "8-10 reps", targetText: "80 kg", defaultReps: "8-10" },
-              { id: "s5", label: "Back-Off 2", detail: "7-9 reps", targetText: "77,5 kg", defaultReps: "7-9" }
+              { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "65 kg", defaultReps: "10" },
+              { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "80 kg", defaultReps: "8" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps · 1s parada pico (+1,25-2,5 kg)", targetText: "91,25 - 92,5 kg", defaultReps: "6-7" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR 1-2", targetText: "80 kg", defaultReps: "8-10" },
+              { id: "s5", label: "Back-Off 2", detail: "7-9 reps RIR 1", targetText: "77,5 - 80 kg", defaultReps: "7-9" }
             ]
           },
           {
-            id: "d1_e3", number: "3º", name: "Remo Gironda / Polea Baja",
-            note: "1 segundo de parada en máxima contracción.",
+            id: "d1_e3", number: "3º", name: "Remo Gironda / Remo Cerrado Polea Baja",
+            note: "1s parada en pico de máxima contracción · S4 descarga: 1 back-off 75 kg × 8 reps (RIR 3).",
             sets: [
-              { id: "s1", label: "Aprox 1", detail: "10 reps", targetText: "65 kg", defaultReps: "10" },
-              { id: "s2", label: "Aprox 2", detail: "8 reps", targetText: "80 kg", defaultReps: "8" },
-              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps · 1s parada", targetText: "92,5 kg", defaultReps: "6-7" },
-              { id: "s4", label: "Back-Off 1", detail: "8-10 reps", targetText: "80 kg", defaultReps: "8-10" },
-              { id: "s5", label: "Back-Off 2", detail: "7-9 reps", targetText: "77,5 kg", defaultReps: "7-9" }
+              { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "65 kg", defaultReps: "10" },
+              { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "80 kg", defaultReps: "8" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps · 1s parada pico (+1,25-2,5 kg)", targetText: "91,25 - 92,5 kg", defaultReps: "6-7" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR 1-2", targetText: "80 kg", defaultReps: "8-10" },
+              { id: "s5", label: "Back-Off 2", detail: "7-9 reps RIR 1", targetText: "77,5 - 80 kg", defaultReps: "7-9" }
             ]
           },
           {
             id: "d1_e4", number: "4º", name: "Jalón Cerrado Polea Alta",
-            note: "1 segundo de parada en máxima contracción.",
+            note: "1s parada en pico de máxima contracción · S4 descarga: 1 back-off 75 kg × 8 reps (RIR 3).",
             sets: [
-              { id: "s1", label: "Aprox 1", detail: "10 reps", targetText: "65 kg", defaultReps: "10" },
-              { id: "s2", label: "Aprox 2", detail: "8 reps", targetText: "80 kg", defaultReps: "8" },
-              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps · 1s parada", targetText: "92,5 kg", defaultReps: "6-7" },
-              { id: "s4", label: "Back-Off 1", detail: "8-10 reps", targetText: "80 kg", defaultReps: "8-10" },
-              { id: "s5", label: "Back-Off 2", detail: "7-9 reps", targetText: "77,5 kg", defaultReps: "7-9" }
+              { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "65 kg", defaultReps: "10" },
+              { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "80 kg", defaultReps: "8" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps · 1s parada pico (+1,25-2,5 kg)", targetText: "91,25 - 92,5 kg", defaultReps: "6-7" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR 1-2", targetText: "80 kg", defaultReps: "8-10" },
+              { id: "s5", label: "Back-Off 2", detail: "7-9 reps RIR 1", targetText: "77,5 - 80 kg", defaultReps: "7-9" }
             ]
           },
           {
-            id: "d1_e5", number: "5º", name: "Pull Over en Polea Alta",
-            note: "2 segundos de parada en máxima contracción.",
+            id: "d1_e5", number: "5º", name: "Pull Over con Cuerda / Barra en Polea Alta",
+            note: "2s parada en pico de máxima contracción · S4 descarga: 1 back-off 30 kg × 8 reps (RIR 3).",
             sets: [
-              { id: "s1", label: "Aprox 1", detail: "10 reps", targetText: "27,5 kg", defaultReps: "10" },
-              { id: "s2", label: "Aprox 2", detail: "8 reps", targetText: "35 kg", defaultReps: "8" },
-              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps · 2s parada", targetText: "40 kg", defaultReps: "6-7" },
-              { id: "s4", label: "Back-Off 1", detail: "8-10 reps", targetText: "37,5 kg", defaultReps: "8-10" },
-              { id: "s5", label: "Back-Off 2", detail: "7-9 reps", targetText: "35 kg", defaultReps: "7-9" }
+              { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "27,5 kg", defaultReps: "10" },
+              { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "35 kg", defaultReps: "8" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps · 2s parada pico (+1,25-2,5 kg)", targetText: "38,75 - 40 kg", defaultReps: "6-7" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR 1-2", targetText: "35 - 37,5 kg", defaultReps: "8-10" },
+              { id: "s5", label: "Back-Off 2", detail: "7-9 reps RIR 1", targetText: "35 kg", defaultReps: "7-9" }
             ]
           }
         ]
       },
       day2: {
         title: "Día 2: Pecho + Tríceps",
-        subtitle: "Empujes y extensión de codo",
-        warmup: "Movilidad hombros - codos - muñecas | Rotadores",
+        subtitle: "Movilidad hombros - codos - muñecas | Calentamiento rotadores · Descanso 2:00 - 2:30",
+        deloadNote: "Semana 4 (Descarga): 1 back-off × 8 reps (RIR 3) a 70 / 65 / 14 / 25 / 30 kg según ejercicio.",
         exercises: [
           {
             id: "d2_e1", number: "1º", name: "Press Pecho en Máquina Hammer",
-            note: "Sobrecarga progresiva controlada.",
+            note: "Sobrecarga progresiva (+2,5-5 kg) · S4 descarga: 1 back-off 70 kg × 8 reps (RIR 3).",
             sets: [
-              { id: "s1", label: "Aprox 1", detail: "10 reps", targetText: "62,5 kg", defaultReps: "10" },
-              { id: "s2", label: "Aprox 2", detail: "8 reps", targetText: "75 kg", defaultReps: "8" },
-              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps", targetText: "87,5 kg", defaultReps: "6-7" },
-              { id: "s4", label: "Back-Off 1", detail: "8-10 reps", targetText: "77,5 kg", defaultReps: "8-10" },
-              { id: "s5", label: "Back-Off 2", detail: "7-9 reps", targetText: "75 kg", defaultReps: "7-9" }
+              { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "62,5 kg", defaultReps: "10" },
+              { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "75 kg", defaultReps: "8" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps (+2,5-5 kg)", targetText: "87,5 - 90 kg", defaultReps: "6-7" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR 1-2", targetText: "77,5 kg", defaultReps: "8-10" },
+              { id: "s5", label: "Back-Off 2", detail: "7-9 reps RIR 1", targetText: "75 - 77,5 kg", defaultReps: "7-9" }
             ]
           },
           {
             id: "d2_e2", number: "2º", name: "Press Pecho Superior en Máquina",
-            note: "1 segundo de parada en máxima contracción.",
+            note: "1s parada en pico de máxima contracción · S4 descarga: 1 back-off 65 kg × 8 reps (RIR 3).",
             sets: [
-              { id: "s1", label: "Aprox 1", detail: "10 reps", targetText: "57,5 kg", defaultReps: "10" },
-              { id: "s2", label: "Aprox 2", detail: "8 reps", targetText: "70 kg", defaultReps: "8" },
-              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps · 1s parada", targetText: "82,5 kg", defaultReps: "6-7" },
-              { id: "s4", label: "Back-Off 1", detail: "8-10 reps", targetText: "72,5 kg", defaultReps: "8-10" }
-            ]
-          },
-          {
-            id: "d2_e3", number: "3º", name: "Press Francés con Barra Z",
-            note: "3 segundos de excéntrica controlada.",
-            sets: [
-              { id: "s1", label: "Aprox 1", detail: "10 reps", targetText: "25 kg", defaultReps: "10" },
-              { id: "s2", label: "Aprox 2", detail: "8 reps", targetText: "30 kg", defaultReps: "8" },
-              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps · 3s bajada", targetText: "35 kg", defaultReps: "6-7" },
-              { id: "s4", label: "Back-Off 1", detail: "8-10 reps", targetText: "30 kg", defaultReps: "8-10" }
-            ]
-          }
-        ]
-      },
-      day3: {
-        title: "Día 3: Tren Inferior",
-        subtitle: "Cuádriceps, cadena posterior y glúteo",
-        warmup: "Movilidad articular de cadera, tobillo y activación",
-        exercises: [
-          {
-            id: "d3_e1", number: "1º", name: "Sentadilla Búlgara en Multipower",
-            note: "Control de recorrido y estabilidad.",
-            sets: [
-              { id: "s1", label: "Aprox 1", detail: "10 reps", targetText: "60 kg", defaultReps: "10" },
-              { id: "s2", label: "Aprox 2", detail: "8 reps", targetText: "72,5 kg", defaultReps: "8" },
-              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps", targetText: "82,5 kg", defaultReps: "6-7" },
-              { id: "s4", label: "Back-Off 1", detail: "8-10 reps", targetText: "77,5 kg", defaultReps: "8-10" }
-            ]
-          },
-          {
-            id: "d3_e2", number: "2º", name: "Peso Muerto Rumano con Barra",
-            note: "Bisagra de cadera, espalda neutra.",
-            sets: [
-              { id: "s1", label: "Aprox 1", detail: "10 reps", targetText: "100 kg", defaultReps: "10" },
-              { id: "s2", label: "Aprox 2", detail: "8 reps", targetText: "125 kg", defaultReps: "8" },
-              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps", targetText: "142,5 kg", defaultReps: "6-7" },
-              { id: "s4", label: "Back-Off 1", detail: "8-10 reps", targetText: "130 kg", defaultReps: "8-10" }
-            ]
-          },
-          {
-            id: "d3_e3", number: "3º", name: "Prensa Inclinada 45º",
-            note: "Rango completo sin despegar zona lumbar.",
-            sets: [
-              { id: "s1", label: "Aprox 1", detail: "10 reps", targetText: "120 kg", defaultReps: "10" },
-              { id: "s2", label: "Aprox 2", detail: "8 reps", targetText: "145 kg", defaultReps: "8" },
-              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps", targetText: "165 kg", defaultReps: "6-7" },
-              { id: "s4", label: "Back-Off 1", detail: "8-10 reps", targetText: "150 kg", defaultReps: "8-10" }
-            ]
-          }
-        ]
-      },
-      day4: {
-        title: "Día 4: Hombro + Brazos",
-        subtitle: "Deltoides y accesorios",
-        warmup: "Movilidad escapular y rotadores",
-        exercises: [
-          {
-            id: "d4_e1", number: "1º", name: "Press Militar en Multipower / Máquina",
-            note: "Empuje vertical controlado.",
-            sets: [
-              { id: "s1", label: "Aprox 1", detail: "10 reps", targetText: "40 kg", defaultReps: "10" },
-              { id: "s2", label: "Aprox 2", detail: "8 reps", targetText: "50 kg", defaultReps: "8" },
-              { id: "s3", label: "Serie 3 Efectiva", detail: "6-8 reps", targetText: "57,5 kg", defaultReps: "6-8" },
-              { id: "s4", label: "Back-Off 1", detail: "8-10 reps", targetText: "50 kg", defaultReps: "8-10" }
-            ]
-          },
-          {
-            id: "d4_e2", number: "2º", name: "Elevaciones Laterales en Polea / Mancuerna",
-            note: "Control en la bajada y sin impulso excesivo.",
-            sets: [
-              { id: "s1", label: "Serie 1", detail: "12-15 reps", targetText: "10 kg", defaultReps: "12-15" },
-              { id: "s2", label: "Serie 2", detail: "12-15 reps", targetText: "12 kg", defaultReps: "12-15" },
-              { id: "s3", label: "Serie 3", detail: "12-15 reps", targetText: "12 kg", defaultReps: "12-15" }
-            ]
-          }
-        ]
-      },
-      guide: {
-        title: "Guía y NEAT",
-        subtitle: "Actividad diaria, pasos y recuperación",
-        items: [
-          { title: "Pasos diarios (NEAT)", text: "Mantén un objetivo diario constante de pasos fuera del entrenamiento de fuerza para sostener el gasto calórico sin comprometer la recuperación." },
-          { title: "Semana
+              { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "57,5 kg", defaultReps: "10" },
+              { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "70 kg", defaultReps: "8" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps · 1s parada pico (+2,5-5 kg)", targetText: "82,5 - 85 kg", defaultReps: "6-7" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR
