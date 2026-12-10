@@ -561,6 +561,17 @@
       return base;
     }
 
+    function buildBackupPayload(sourceState = state) {
+      const fullState = normalizeState(sourceState);
+      return {
+        app: "Mesociclo 16 Tracker",
+        version: 3,
+        scope: "all_weeks_all_days",
+        exportedAt: new Date().toISOString(),
+        state: fullState
+      };
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -578,12 +589,8 @@
     }
 
     function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        app: "Mesociclo 16 Tracker",
-        version: 3,
-        exportedAt: new Date().toISOString(),
-        state
-      }));
+      state = normalizeState(state);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(buildBackupPayload(state)));
     }
 
     function showToast(msg) {
@@ -965,12 +972,7 @@
     }
 
     function downloadJSONBackup() {
-      const payload = {
-        app: "Mesociclo 16 Tracker",
-        version: 3,
-        exportedAt: new Date().toISOString(),
-        state
-      };
+      const payload = buildBackupPayload(state);
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -979,7 +981,7 @@
       a.download = `Backup_Mesociclo16_${dateStr}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('Backup JSON descargado');
+      showToast('Backup JSON (todas las semanas y días) descargado');
     }
 
     function triggerJSONImport() {
@@ -1014,3 +1016,6 @@
   </script>
 </body>
 </html>
+```[cite: 6]
+
+¿Cuál es el siguiente cambio que tienes pensado hacer en la app?
