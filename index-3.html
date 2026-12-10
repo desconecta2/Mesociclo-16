@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" id="theme-meta" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Mesociclo 16 — Entrenamiento 4 Semanas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+    }
+    .ios-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 18px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+    .dark .ios-card {
+      background: #1C1C1E;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: none;
+    }
+    .ios-subcard {
+      background: #F2F2F7;
+      border-radius: 14px;
+    }
+    .dark .ios-subcard {
+      background: #2C2C2E;
+    }
+    .glass-bar {
+      background: rgba(242, 242, 247, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .dark .glass-bar {
+      background: rgba(28, 28, 30, 0.88);
+    }
+  </style>
+</head>
+<body class="bg-[#F2F2F7] dark:bg-black text-gray-900 dark:text-gray-100 font-sans antialiased selection:bg-[#007AFF] selection:text-white">
+
+  <!-- Cabecera superior fija -->
+  <header class="sticky top-0 z-30 glass-bar border-b border-black/10 dark:border-white/10 pt-[env(safe-area-inset-top)]">
+    <div class="max-w-xl mx-auto px-4 py-3 space-y-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="text-[10px] font-bold uppercase tracking-wider text-[#007AFF]">Ciclo 4 semanas · Doble Back-Off</div>
+          <h1 class="text-xl font-extrabold tracking-tight leading-tight">Mesociclo 16</h1>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="btn-theme" onclick="toggleTheme()" class="px-2.5 py-1.5 rounded-full text-xs font-semibold bg-black/5 dark:bg-white/10 text-gray-700 dark:text-gray-200 transition active:scale-95">
+            Claro
+          </button>
+          <button type="button" onclick="openExportModal()" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#007AFF] text-white shadow-xs transition active:scale-95">
+            Exportar / Datos
+          </button>
+          <button type="button" onclick="openResetConfirm()" class="px-2.5 py-1.5 rounded-full text-xs font-semibold bg-[#FF3B30]/15 text-[#FF3B30] transition active:scale-95">
+            Reiniciar
+          </button>
+        </div>
+      </div>
+
+      <!-- Selector de semanas -->
+      <div class="grid grid-cols-4 gap-1 p-1 rounded-xl bg-black/5 dark:bg-white/10">
+        <button type="button" id="btn-week-1" onclick="setActiveWeek(1)" class="py-1.5 px-1 rounded-[8px] text-[11px] font-bold transition-all bg-white dark:bg-[#1C1C1E] text-[#007AFF] shadow-xs">Semana 1</button>
+        <button type="button" id="btn-week-2" onclick="setActiveWeek(2)" class="py-1.5 px-1 rounded-[8px] text-[11px] font-semibold transition-all text-gray-600 dark:text-gray-400">Semana 2</button>
+        <button type="button" id="btn-week-3" onclick="setActiveWeek(3)" class="py-1.5 px-1 rounded-[8px] text-[11px] font-semibold transition-all text-gray-600 dark:text-gray-400">Semana 3</button>
+        <button type="button" id="btn-week-4" onclick="setActiveWeek(4)" class="py-1.5 px-1 rounded-[8px] text-[11px] font-semibold transition-all text-gray-600 dark:text-gray-400">S4 Descarga</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido principal con margen inferior suficiente para cronómetro + barra de pestañas -->
+  <main id="app-content" class="max-w-xl mx-auto px-4 pt-4 pb-44 space-y-4"></main>
+
+  <!-- Notificación flotante (Toast) -->
+  <div id="toast" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
+    <div id="toast-msg" class="px-4 py-2 rounded-full text-xs font-semibold bg-gray-900/95 dark:bg-white/95 text-white dark:text-black shadow-lg"></div>
+  </div>
+
+  <!-- Bloque inferior fijo: Cronómetro + Navegación D1-Guía -->
+  <div class="fixed bottom-0 inset-x-0 z-30 pointer-events-none pb-[env(safe-area-inset-bottom)]">
+    <div class="max-w-xl mx-auto px-3 pb-2 pointer-events-auto">
+      <!-- Cronómetro de descanso -->
+      <div class="ios-card px-3.5 py-2.5 flex items-center justify-between gap-2 shadow-lg">
+        <div class="flex items-center gap-2.5">
+          <span id="timer-pulse" class="w-2.5 h-2.5 rounded-full bg-gray-400"></span>
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">Descanso</div>
+            <div id="timer-display" class="text-lg font-extrabold tabular-nums leading-none">01:00</div>
+          </div>
+        </div>
+
+        <div id="timer-presets" class="flex items-center gap-1.5">
+          <button type="button" id="preset-60" onclick="startTimer(60)" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#007AFF] text-white active:scale-95">1:00</button>
+          <button type="button" id="preset-90" onclick="startTimer(90)" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-black/5 dark:bg-white/10 text-gray-700 dark:text-gray-200 active:scale-95">1:30</button>
+          <button type="button" id="preset-120" onclick="startTimer(120)" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-black/5 dark:bg-white/10 text-gray-700 dark:text-gray-200 active:scale-95">2:00</button>
+          <button type="button" id="preset-150" onclick="startTimer(150)" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-black/5 dark:bg-white/10 text-gray-700 dark:text-gray-200 active:scale-95">2:30</button>
+        </div>
+
+        <div id="timer-controls" class="hidden items-center gap-1.5">
+          <button type="button" onclick="resetTimer()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#FF3B30]/15 text-[#FF3B30] active:scale-95">Detener / Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barra de navegación inferior -->
+    <nav class="glass-bar border-t border-black/10 dark:border-white/10 pointer-events-auto">
+      <div class="max-w-xl mx-auto grid grid-cols-5 py-1.5 px-1">
+        <button type="button" id="tab-day1" onclick="switchTab('day1')" class="nav-tab flex flex-col items-center gap-0.5 py-1 text-[#007AFF]">
+          <span class="tab-pill px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide bg-[#007AFF] text-white">D1</span>
+          <span class="text-[10px] font-medium">Espalda</span>
+        </button>
+        <button type="button" id="tab-day2" onclick="switchTab('day2')" class="nav-tab flex flex-col items-center gap-0.5 py-1">
+          <span class="tab-pill px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide bg-black/5 dark:bg-white/10 text-gray-600 dark:text-gray-300">D2</span>
+          <span class="text-[10px] font-medium">Pecho</span>
+        </button>
+        <button type="button" id="tab-day3" onclick="switchTab('day3')" class="nav-tab flex flex-col items-center gap-0.5 py-1">
+          <span class="tab-pill px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide bg-black/5 dark:bg-white/10 text-gray-600 dark:text-gray-300">D3</span>
+          <span class="text-[10px] font-medium">Pierna</span>
+        </button>
+        <button type="button" id="tab-day4" onclick="switchTab('day4')" class="nav-tab flex flex-col items-center gap-0.5 py-1">
+          <span class="tab-pill px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide bg-black/5 dark:bg-white/10 text-gray-600 dark:text-gray-300">D4</span>
+          <span class="text-[10px] font-medium">Hombro</span>
+        </button>
+        <button type="button" id="tab-guide" onclick="switchTab('guide')" class="nav-tab flex flex-col items-center gap-0.5 py-1">
+          <span class="tab-pill px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide bg-black/5 dark:bg-white/10 text-gray-600 dark:text-gray-300">GUÍA</span>
+          <span class="text-[10px] font-medium">NEAT</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Modal Reiniciar Día -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4">
+    <div class="ios-card w-full max-w-sm p-5 space-y-4">
+      <div class="space-y-1">
+        <h3 id="reset-modal-title" class="text-base font-bold">Reiniciar día</h3>
+        <p class="text-xs text-gray-500 dark:text-gray-400">Elige si solo quieres desmarcar las series completadas o borrar también los pesos, repeticiones y notas editadas.</p>
+      </div>
+      <div class="space-y-2">
+        <button type="button" onclick="confirmResetDay(false)" class="w-full py-2.5 px-4 rounded-xl text-xs font-bold bg-[#007AFF] text-white">Solo desmarcar checks</button>
+        <button type="button" onclick="confirmResetDay(true)" class="w-full py-2.5 px-4 rounded-xl text-xs font-bold bg-[#FF3B30] text-white">Borrar todo el día (pesos, reps y notas)</button>
+        <button type="button" onclick="closeResetConfirm()" class="w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-black/5 dark:bg-white/10">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Exportar / Importar JSON -->
+  <div id="export-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4 overflow-y-auto">
+    <div class="ios-card w-full max-w-md p-5 space-y-4 my-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold">Exportar / Copia de Seguridad</h3>
+        <button type="button" onclick="closeExportModal()" class="text-xs font-semibold text-gray-500 hover:text-gray-800 dark:hover:text-white">Cerrar</button>
+      </div>
+
+      <!-- Filtro por fechas para informes -->
+      <div class="ios-subcard p-3 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold text-[#007AFF]">Filtrar informe por fechas</span>
+          <button type="button" onclick="clearReportDateFilter()" class="text-[10px] font-semibold text-gray-500 hover:text-gray-800 dark:hover:text-white">Ver todo</button>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[10px] font-semibold text-gray-500 dark:text-gray-400 mb-0.5">Desde</label>
+            <input type="date" id="report-date-from" onchange="refreshReportPreview()" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#1C1C1E] border border-black/10 dark:border-white/10 text-xs text-gray-900 dark:text-gray-100" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold text-gray-500 dark:text-gray-400 mb-0.5">Hasta</label>
+            <input type="date" id="report-date-to" onchange="refreshReportPreview()" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#1C1C1E] border border-black/10 dark:border-white/10 text-xs text-gray-900 dark:text-gray-100" />
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <label class="block text-[11px] font-semibold text-gray-500 dark:text-gray-400">Informe de entrenamientos (varios días / semanas)</label>
+        <textarea id="export-preview-text" rows="7" readonly class="w-full p-3 rounded-xl bg-[#F2F2F7] dark:bg-[#2C2C2E] text-xs font-mono text-gray-800 dark:text-gray-200 border border-black/10 dark:border-white/10"></textarea>
+        <button type="button" onclick="copyActiveWeekSummary()" class="w-full py-2 px-3 rounded-xl text-xs font-bold bg-black/5 dark:bg-white/10">Copiar informe de texto</button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button type="button" onclick="downloadJSONBackup()" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-[#34C759] text-white">Descargar Backup JSON</button>
+        <button type="button" onclick="triggerJSONImport()" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-[#007AFF] text-white">Restaurar Backup JSON</button>
+      </div>
+      <input type="file" id="json-file-input" accept=".json,application/json" onchange="handleJSONFileChange(this)" class="hidden" />
+    </div>
+  </div>
+
+  <script>
+    const WORKOUT_DATA = {
+      day1: {
+        title: "Día 1: Espalda",
+        subtitle: "Movilidad hombros - codos - muñecas | Calentamiento rotadores · Descanso 2:00 - 2:30",
+        deloadNote: "Semana 4 (Descarga): Dominadas 2x8 corporal (RIR 3). Resto: 1 back-off x 8 reps (RIR 3) a 75 kg (30 kg en pull over).",
+        exercises: [
+          {
+            id: "d1_e1", number: "1º", name: "Dominadas",
+            note: "A: escapulares (1s parada arriba) · B: fuerza agarre supino (+2,5 kg) · C: back-off corporal · S4: 2x8 corporal (RIR 3).",
+            sets: [
+              { id: "s1", label: "Parte A · Escapulares", detail: "1 serie x 6 reps (1s parada arriba, retracción escapular)", targetText: "Corporal", defaultReps: "6" },
+              { id: "s2", label: "Parte B · Fuerza 1", detail: "Agarre supino · 6-7 reps (+2,5 kg lastre)", targetText: "12,5 kg", defaultReps: "6-7" },
+              { id: "s3", label: "Parte B · Fuerza 2", detail: "Agarre supino · 6-7 reps (+2,5 kg lastre)", targetText: "12,5 kg", defaultReps: "6-7" },
+              { id: "s4", label: "Parte C · Back-Off 1", detail: "Peso corporal · 10-12 reps", targetText: "Corporal", defaultReps: "10-12" },
+              { id: "s5", label: "Parte C · Back-Off 2", detail: "Peso corporal · 10-12 reps", targetText: "Corporal", defaultReps: "10-12" }
+            ]
+          },
+          {
+            id: "d1_e2", number: "2º", name: "Jalón Abierto (barra larga) al Pecho / en Máquina",
+            note: "1s parada en pico de máxima contracción · S4 descarga: 1 back-off 75 kg x 8 reps (RIR 3).",
+            sets: [
+              { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "65 kg", defaultReps: "10" },
+              { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "80 kg", defaultReps: "8" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps · 1s parada pico (+1,25-2,5 kg)", targetText: "91,25 - 92,5 kg", defaultReps: "6-7" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR 1-2", targetText: "80 kg", defaultReps: "8-10" },
+              { id: "s5", label: "Back-Off 2", detail: "7-9 reps RIR 1", targetText: "77,5 - 80 kg", defaultReps: "7-9" }
+            ]
+          },
+          {
+            id: "d1_e3", number: "3º", name: "Remo Gironda / Remo Cerrado Polea Baja",
+            note: "1s parada en pico de máxima contracción · S4 descarga: 1 back-off 75 kg x 8 reps (RIR 3).",
+            sets: [
+              { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "65 kg", defaultReps: "10" },
+              { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "80 kg", defaultReps: "8" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps · 1s parada pico (+1,25-2,5 kg)", targetText: "91,25 - 92,5 kg", defaultReps: "6-7" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR 1-2", targetText: "80 kg", defaultReps: "8-10" },
+              { id: "s5", label: "Back-Off 2", detail: "7-9 reps RIR 1", targetText: "77,5 - 80 kg", defaultReps: "7-9" }
+            ]
+          },
+          {
+            id: "d1_e4", number: "4º", name: "Jalón Cerrado Polea Alta",
+            note: "1s parada en pico de máxima contracción · S4 descarga: 1 back-off 75 kg x 8 reps (RIR 3).",
+            sets: [
+              { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "65 kg", defaultReps: "10" },
+              { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "80 kg", defaultReps: "8" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps · 1s parada pico (+1,25-2,5 kg)", targetText: "91,25 - 92,5 kg", defaultReps: "6-7" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR 1-2", targetText: "80 kg", defaultReps: "8-10" },
+              { id: "s5", label: "Back-Off 2", detail: "7-9 reps RIR 1", targetText: "77,5 - 80 kg", defaultReps: "7-9" }
+            ]
+          },
+          {
+            id: "d1_e5", number: "5º", name: "Pull Over con Cuerda / Barra en Polea Alta",
+            note: "2s parada en pico de máxima contracción · S4 descarga: 1 back-off 30 kg x 8 reps (RIR 3).",
+            sets: [
+              { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "27,5 kg", defaultReps: "10" },
+              { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "35 kg", defaultReps: "8" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps · 2s parada pico (+1,25-2,5 kg)", targetText: "38,75 - 40 kg", defaultReps: "6-7" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR 1-2", targetText: "35 - 37,5 kg", defaultReps: "8-10" },
+              { id: "s5", label: "Back-Off 2", detail: "7-9 reps RIR 1", targetText: "35 kg", defaultReps: "7-9" }
+            ]
+          }
+        ]
+      },
+      day2: {
+        title: "Día 2: Pecho + Tríceps",
+        subtitle: "Movilidad hombros - codos - muñecas | Calentamiento rotadores · Descanso 2:00 - 2:30",
+        deloadNote: "Semana 4 (Descarga): 1 back-off x 8 reps (RIR 3) a 70 / 65 / 14 / 25 / 30 kg según ejercicio.",
+        exercises: [
+          {
+            id: "d2_e1", number: "1º", name: "Press Pecho en Máquina Hammer",
+            note: "Sobrecarga progresiva (+2,5-5 kg) · S4 descarga: 1 back-off 70 kg x 8 reps (RIR 3).",
+            sets: [
+              { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "62,5 kg", defaultReps: "10" },
+              { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "75 kg", defaultReps: "8" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps (+2,5-5 kg)", targetText: "87,5 - 90 kg", defaultReps: "6-7" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR 1-2", targetText: "77,5 kg", defaultReps: "8-10" },
+              { id: "s5", label: "Back-Off 2", detail: "7-9 reps RIR 1", targetText: "75 - 77,5 kg", defaultReps: "7-9" }
+            ]
+          },
+          {
+            id: "d2_e2", number: "2º", name: "Press Pecho Superior en Máquina",
+            note: "1s parada en pico de máxima contracción · S4 descarga: 1 back-off 65 kg x 8 reps (RIR 3).",
+            sets: [
+              { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "57,5 kg", defaultReps: "10" },
+              { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "70 kg", defaultReps: "8" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps · 1s parada pico (+2,5-5 kg)", targetText: "82,5 - 85 kg", defaultReps: "6-7" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR 1-2", targetText: "72,5 kg", defaultReps: "8-10" },
+              { id: "s5", label: "Back-Off 2", detail: "7-9 reps RIR 1", targetText: "70 - 72,5 kg", defaultReps: "7-9" }
+            ]
+          },
+          {
+            id: "d2_e3", number: "3º", name: "Aperturas con Mancuernas",
+            note: "2s parada en pico de máxima contracción · S4 descarga: 1 back-off 14 kg x 8 reps (RIR 3).",
+            sets: [
+              { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "14 kg", defaultReps: "10" },
+              { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "18 kg", defaultReps: "8" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-8 reps · 2s parada pico (consolidar 22 o subir 24)", targetText: "22 - 24 kg", defaultReps: "6-8" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR 1-2", targetText: "18 kg", defaultReps: "8-10" },
+              { id: "s5", label: "Back-Off 2", detail: "7-9 reps RIR 1", targetText: "16 - 18 kg", defaultReps: "7-9" }
+            ]
+          },
+          {
+            id: "d2_e4", number: "4º", name: "Press Francés con Barra Z",
+            note: "3s de bajada excéntrica · S4 descarga: 1 back-off 25 kg x 8 reps (RIR 3).",
+            sets: [
+              { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "25 kg", defaultReps: "10" },
+              { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "30 kg", defaultReps: "8" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps · 3s excéntrica (+2,5 kg)", targetText: "32,5 - 37,5 kg", defaultReps: "6-7" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR 1-2", targetText: "30 kg", defaultReps: "8-10" },
+              { id: "s5", label: "Back-Off 2", detail: "7-9 reps RIR 1", targetText: "27,5 - 30 kg", defaultReps: "7-9" }
+            ]
+          },
+          {
+            id: "d2_e5", number: "5º", name: "Extensión de Codo con Barra en Polea",
+            note: "2s parada en pico de máxima contracción · S4 descarga: 1 back-off 30 kg x 8 reps (RIR 3).",
+            sets: [
+              { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "30 kg", defaultReps: "10" },
+              { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "37,5 kg", defaultReps: "8" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps · 2s parada pico (+1,25-2,5 kg)", targetText: "41,25 - 42,5 kg", defaultReps: "6-7" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR 1-2", targetText: "37,5 kg", defaultReps: "8-10" },
+              { id: "s5", label: "Back-Off 2", detail: "7-9 reps RIR 1", targetText: "35 - 37,5 kg", defaultReps: "7-9" }
+            ]
+          }
+        ]
+      },
+      day3: {
+        title: "Día 3: Tren Inferior",
+        subtitle: "Movilidad articular de la cadera · Descanso 2:00 - 2:30",
+        deloadNote: "Semana 4 (Descarga): 1 back-off x 8 reps (RIR 3) a 70 / 115 / 165 / 65 / 80 / 47,5 / 47,5 kg.",
+        exercises: [
+          {
+            id: "d3_e1", number: "1º", name: "Sentadilla Búlgara en Multipower",
+            note: "Sobrecarga progresiva (+2,5-5 kg) · S4 descarga: 1 back-off 70 kg x 8 reps (RIR 3).",
+            sets: [
+              { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "60 kg", defaultReps: "10" },
+              { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "72,5 kg", defaultReps: "8" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps (+2,5-5 kg)", targetText: "82,5 - 85 kg", defaultReps: "6-7" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR 1-2", targetText: "77,5 - 80 kg", defaultReps: "8-10" },
+              { id: "s5", label: "Back-Off 2", detail: "7-9 reps RIR 1", targetText: "75 - 77,5 kg", defaultReps: "7-9" }
+            ]
+          },
+          {
+            id: "d3_e2", number: "2º", name: "Peso Muerto Rumano con Barra",
+            note: "Sobrecarga progresiva (+2,5-5 kg) · S4 descarga: 1 back-off 115 kg x 8 reps (RIR 3).",
+            sets: [
+              { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "100 kg", defaultReps: "10" },
+              { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "125 kg", defaultReps: "8" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps (+2,5-5 kg)", targetText: "142,5 - 145 kg", defaultReps: "6-7" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR 1-2", targetText: "130 - 132,5 kg", defaultReps: "8-10" },
+              { id: "s5", label: "Back-Off 2", detail: "7-9 reps RIR 1", targetText: "127,5 - 130 kg", defaultReps: "7-9" }
+            ]
+          },
+          {
+            id: "d3_e3", number: "3º", name: "Prensa Inclinada 45º a Dos Piernas",
+            note: "Objetivo subir a 225 kg (+5 kg) · S4 descarga: 1 back-off 165 kg x 8 reps (RIR 3).",
+            sets: [
+              { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "155 kg", defaultReps: "10" },
+              { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "190 kg", defaultReps: "8" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps (+5 kg)", targetText: "225 kg", defaultReps: "6-7" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR 1-2", targetText: "190 kg", defaultReps: "8-10" },
+              { id: "s5", label: "Back-Off 2", detail: "7-9 reps RIR 1", targetText: "185 - 190 kg", defaultReps: "7-9" }
+            ]
+          },
+          {
+            id: "d3_e4", number: "4º", name: "Prensa Horizontal a Una Pierna",
+            note: "Objetivo subir a 85 kg · S4 descarga: 1 back-off 65 kg x 8 reps (RIR 3).",
+            sets: [
+              { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "60 kg", defaultReps: "10" },
+              { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "72,5 kg", defaultReps: "8" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps", targetText: "85 kg", defaultReps: "6-7" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR 1-2", targetText: "75 kg", defaultReps: "8-10" },
+              { id: "s5", label: "Back-Off 2", detail: "7-9 reps RIR 1", targetText: "72,5 - 75 kg", defaultReps: "7-9" }
+            ]
+          },
+          {
+            id: "d3_e5", number: "5º", name: "Hip Thrust en Máquina Hammer",
+            note: "2s parada en pico de máxima contracción · S4 descarga: 1 back-off 80 kg x 8 reps (RIR 3).",
+            sets: [
+              { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "72,5 kg", defaultReps: "10" },
+              { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "90 kg", defaultReps: "8" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps · 2s parada pico (+2,5-5 kg)", targetText: "102,5 - 105 kg", defaultReps: "6-7" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR 1-2", targetText: "90 kg", defaultReps: "8-10" },
+              { id: "s5", label: "Back-Off 2", detail: "7-9 reps RIR 1", targetText: "87,5 - 90 kg", defaultReps: "7-9" }
+            ]
+          },
+          {
+            id: "d3_e6", number: "6º", name: "Extensión de Cuádriceps",
+            note: "2s parada en pico de máxima contracción · S4 descarga: 1 back-off 47,5 kg x 8 reps (RIR 3).",
+            sets: [
+              { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "42,5 kg", defaultReps: "10" },
+              { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "52,5 kg", defaultReps: "8" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps · 2s parada pico", targetText: "60 - 62,5 kg", defaultReps: "6-7" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR 1-2", targetText: "55 kg", defaultReps: "8-10" },
+              { id: "s5", label: "Back-Off 2", detail: "7-9 reps RIR 1", targetText: "52,5 - 55 kg", defaultReps: "7-9" }
+            ]
+          },
+          {
+            id: "d3_e7", number: "7º", name: "Curl Femoral a Dos Piernas",
+            note: "2s parada en pico de máxima contracción · S4 descarga: 1 back-off 47,5 kg x 8 reps (RIR 3).",
+            sets: [
+              { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "42,5 kg", defaultReps: "10" },
+              { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "52,5 kg", defaultReps: "8" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps · 2s parada pico", targetText: "60 - 62,5 kg", defaultReps: "6-7" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR 1-2", targetText: "55 kg", defaultReps: "8-10" },
+              { id: "s5", label: "Back-Off 2", detail: "7-9 reps RIR 1", targetText: "52,5 - 55 kg", defaultReps: "7-9" }
+            ]
+          }
+        ]
+      },
+      day4: {
+        title: "Día 4: Hombro + Bíceps + Abdomen-Lumbar",
+        subtitle: "Movilidad hombros - codos - muñecas | Rotadores · Descanso 2:00 - 2:30 (1:00 en Abdomen-Lumbar)",
+        deloadNote: "Semana 4 (Descarga): 1 back-off x 8 reps (RIR 3) según ejercicio.",
+        exercises: [
+          {
+            id: "d4_e1", number: "1º", name: "Press Landmine Unilateral",
+            note: "Empezar siempre con el brazo izquierdo · S4 descarga: 1 back-off 15-17,5 kg x 8 reps (RIR 3).",
+            sets: [
+              { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "17,5 kg", defaultReps: "10" },
+              { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "21,25 kg", defaultReps: "8" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps con ambos brazos", targetText: "25 kg", defaultReps: "6-7" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR 1-2", targetText: "20 kg", defaultReps: "8-10" }
+            ]
+          },
+          {
+            id: "d4_e2", number: "2º", name: "Press Hombro con Mancuernas (Agarre Neutro / 30º)",
+            note: "Posicionamiento menos lesivo para manguito rotador · S4 descarga: 1 back-off 16 kg x 8 reps (RIR 3).",
+            sets: [
+              { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "16 kg", defaultReps: "10" },
+              { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "20 kg", defaultReps: "8" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-8 reps (consolidar 22 o subir 24)", targetText: "22 - 24 kg", defaultReps: "6-8" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR 1-2", targetText: "18 - 20 kg", defaultReps: "8-10" }
+            ]
+          },
+          {
+            id: "d4_e3", number: "3º", name: "Elevaciones Laterales con Mancuernas Rango Completo",
+            note: "1s parada en pico · 1 back-off para proteger supraespinoso · S4 descarga: 14 kg x 8 reps (RIR 3).",
+            sets: [
+              { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "14 kg", defaultReps: "10" },
+              { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "17 kg", defaultReps: "8" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-8 reps · 1s parada pico (consolidar 20 o subir 22)", targetText: "20 - 22 kg", defaultReps: "6-8" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR 1-2", targetText: "17 - 18 kg", defaultReps: "8-10" }
+            ]
+          },
+          {
+            id: "d4_e4", number: "4º", name: "Deltoides Posterior en Máquina",
+            note: "2s parada en pico · S4 descarga: 1 back-off 17,5 kg x 8 reps (RIR 3).",
+            sets: [
+              { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "17,5 kg", defaultReps: "10" },
+              { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "22,5 kg", defaultReps: "8" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps · 2s parada pico (+2,5 kg)", targetText: "27,5 kg", defaultReps: "6-7" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR 1-2", targetText: "22,5 kg", defaultReps: "8-10" },
+              { id: "s5", label: "Back-Off 2", detail: "7-9 reps RIR 1", targetText: "20 - 22,5 kg", defaultReps: "7-9" }
+            ]
+          },
+          {
+            id: "d4_e5", number: "5º", name: "Superserie: Elevaciones Laterales en Máquina + Frontales",
+            note: "2s parada arriba · S4 descarga: Laterales 6,25 kg + Frontales 10-12 kg x 8 reps (RIR 3).",
+            sets: [
+              { id: "s1", label: "Aprox 1", detail: "10 reps · Lat 7,5 kg / Front 14 kg", targetText: "7,5 / 14 kg", defaultReps: "10" },
+              { id: "s2", label: "Aprox 2", detail: "8 reps · Lat 8,75 kg / Front 15-16 kg", targetText: "8,75 / 15-16 kg", defaultReps: "8" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps · 2s parada arriba", targetText: "Lat 11,25-12,5 / Front 20 kg", defaultReps: "6-7" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR 1-2", targetText: "Lat 8,75 / Front 15-16 kg", defaultReps: "8-10" }
+            ]
+          },
+          {
+            id: "d4_e6", number: "6º", name: "Curl de Bíceps con Barra Z en Banco Scott",
+            note: "Sobrecarga progresiva (+1,25-2,5 kg) · S4 descarga: 1 back-off 27,5 kg x 8 reps (RIR 3).",
+            sets: [
+              { id: "s1", label: "Aprox 1", detail: "10 repeticiones", targetText: "30 kg", defaultReps: "10" },
+              { id: "s2", label: "Aprox 2", detail: "8 repeticiones", targetText: "37,5 kg", defaultReps: "8" },
+              { id: "s3", label: "Serie 3 Efectiva", detail: "6-7 reps (+1,25-2,5 kg)", targetText: "41,25 - 42,5 kg", defaultReps: "6-7" },
+              { id: "s4", label: "Back-Off 1", detail: "8-10 reps RIR 1-2", targetText: "35 kg", defaultReps: "8-10" },
+              { id: "s5", label: "Back-Off 2", detail: "7-9 reps RIR 1", targetText: "32,5 - 35 kg", defaultReps: "7-9" }
+            ]
+          },
+          {
+            id: "d4_core1", number: "CORE 1", name: "Crunch Abdominal en Máquina (4 series)",
+            note: "Descanso 1 min · 2s parada en pico subiendo peso hasta 70-72,5 kg en la serie final.",
+            sets: [
+              { id: "s1", label: "Serie 1", detail: "10 reps · 2s parada pico", targetText: "Progresivo", defaultReps: "10" },
+              { id: "s2", label: "Serie 2", detail: "8 reps · 2s parada pico", targetText: "Progresivo", defaultReps: "8" },
+              { id: "s3", label: "Serie 3", detail: "6 reps · 2s parada pico", targetText: "Progresivo", defaultReps: "6" },
+              { id: "s4", label: "Serie 4 Final", detail: "6 reps · 2s parada pico", targetText: "70 - 72,5 kg", defaultReps: "6" }
+            ]
+          },
+          {
+            id: "d4_core2", number: "CORE 2", name: "Elevaciones de Piernas en Barra + Planchas + Lumbar",
+            note: "Descanso 1 min · Transverso activo (cremallera del pubis al esternón).",
+            sets: [
+              { id: "s1", label: "Piernas en barra", detail: "1 serie avanzada (pies a barra) + 2 series (rodillas al pecho)", targetText: "10-12 / 15 reps", defaultReps: "10-12 / 15" },
+              { id: "s2", label: "Plancha lateral rot. interna", detail: "3 series por cada lado", targetText: "3 x 12/lado", defaultReps: "12" },
+              { id: "s3", label: "Plancha 4 apoyos despl.", detail: "3 series con desplazamiento controlado", targetText: "3 x 12 despl.", defaultReps: "12" },
+              { id: "s4", label: "Extensión lumbar en banco", detail: "3 series (10-8-8) subiendo peso y manteniendo 20-22,5 kg en 2 finales", targetText: "20 - 22,5 kg", defaultReps: "10-8-8" }
+            ]
+          }
+        ]
+      },
+      guide: {
+        title: "Guía, Estructura y NEAT",
+        subtitle: "Progresión Mesociclo 16, descarga y recuperación semanal",
+        items: [
+          { title: "Doble Back-Off Set y Aproximación", text: "2 series de aproximación (10 y 8 reps) + Serie 3 efectiva (6-7 reps) + dos Back-Off sets (8-10 reps RIR 1-2 y 7-9 reps RIR 1). Incremento de +1,25-2,5 kg en tracción/empuje/brazos y +2,5-5 kg en multiarticulares principales de tren inferior." },
+          { title: "NEAT / Media de pasos", text: "Objetivo: 10.000 pasos diarios." },
+          { title: "Descarga miofascial y flexibilidad", text: "Dedicar tiempo varias veces a la semana a estirar y usar foam roller / rodillo / pistola de masaje." },
+          { title: "Trabajo hipopresivo", text: "Al menos 2-3 veces por semana dedicar 5 minutos a realizar hipopresivos." }
+        ]
+      }
+    };
+
+    const STORAGE_KEY = 'mesociclo16_v3_state';
+
+    function getTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function emptyWeek() {
+      return {
+        completedSets: {},
+        freeWeights: {},
+        actualReps: {},
+        exerciseNotes: {},
+        dayDates: {},
+        neatSteps: "10000",
+        neatChecks: {
+          stepsToday: false,
+          foam1: false,
+          foam2: false,
+          hypo1: false,
+          hypo2: false,
+          hypo3: false
+        }
+      };
+    }
+
+    function createDefaultState() {
+      return {
+        currentTab: "day1",
+        activeWeek: 1,
+        theme: "dark",
+        lastTimerPreset: 60,
+        weeks: {
+          "1": emptyWeek(),
+          "2": emptyWeek(),
+          "3": emptyWeek(),
+          "4": emptyWeek()
+        }
+      };
+    }
+
+    function normalizeState(rawObj) {
+      const base = createDefaultState();
+      if (!rawObj || typeof rawObj !== 'object') return base;
+
+      const src = (rawObj.state && typeof rawObj.state === 'object') ? rawObj.state : rawObj;
+
+      base.currentTab = src.currentTab || src.tab || "day1";
+      base.activeWeek = Number(src.activeWeek || src.week || 1) || 1;
+      base.theme = src.theme === 'light' ? 'light' : 'dark';
+      const preset = Number(src.lastTimerPreset);
+      base.lastTimerPreset = [60, 90, 120, 150].includes(preset) ? preset : 60;
+
+      ["1", "2", "3", "4"].forEach(wKey => {
+        const wSrc = (src.weeks && src.weeks[wKey]) ? src.weeks[wKey] : {};
+        base.weeks[wKey] = {
+          completedSets: Object.assign({}, wSrc.completedSets || {}),
+          freeWeights: Object.assign({}, wSrc.freeWeights || {}),
+          actualReps: Object.assign({}, wSrc.actualReps || {}),
+          exerciseNotes: Object.assign({}, wSrc.exerciseNotes || {}),
+          dayDates: Object.assign({}, wSrc.dayDates || {}),
+          neatSteps: wSrc.neatSteps !== undefined ? String(wSrc.neatSteps) : "10000",
+          neatChecks: Object.assign(emptyWeek().neatChecks, wSrc.neatChecks || {})
+        };
+      });
+
+      return base;
+    }
+
+    function buildBackupPayload(sourceState = state) {
+      const fullState = normalizeState(sourceState);
+      return {
+        app: "Mesociclo 16 Tracker",
+        version: 3,
+        scope: "all_weeks_all_days",
+        exportedAt: new Date().toISOString(),
+        state: fullState
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return normalizeState(JSON.parse(raw));
+      } catch (e) {}
+      return createDefaultState();
+    }
+
+    let state = loadState();
+
+    function getWeekData() {
+      const k = String(state.activeWeek);
+      if (!state.weeks[k]) state.weeks[k] = emptyWeek();
+      return state.weeks[k];
+    }
+
+    function saveState() {
+      state = normalizeState(state);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(buildBackupPayload(state)));
+    }
+
+    function touchCurrentDayDate(dayKey) {
+      const dKey = dayKey || state.currentTab;
+      if (!['day1', 'day2', 'day3', 'day4'].includes(dKey)) return;
+      const w = getWeekData();
+      if (!w.dayDates) w.dayDates = {};
+      if (!w.dayDates[dKey]) {
+        w.dayDates[dKey] = getTodayISO();
+      }
+    }
+
+    function handleDayDateChange(dayKey, newDate) {
+      const w = getWeekData();
+      if (!w.dayDates) w.dayDates = {};
+      if (newDate) {
+        w.dayDates[dayKey] = newDate;
+      } else {
+        delete w.dayDates[dayKey];
+      }
+      saveState();
+      showToast('Fecha de sesión actualizada');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      if (!toast || !toastMsg) return;
+      toastMsg.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(window._toastTimeout);
+      window._toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    function applyTheme() {
+      const isDark = state.theme === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      const btnTheme = document.getElementById('btn-theme');
+      const themeMeta = document.getElementById('theme-meta');
+      if (btnTheme) btnTheme.textContent = isDark ? 'Claro' : 'Oscuro';
+      if (themeMeta) themeMeta.setAttribute('content', isDark ? '#000000' : '#F2F2F7');
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      saveState();
+      applyTheme();
+    }
+
+    function updateWeekButtons() {
+      for (let w = 1; w <= 4; w++) {
+        const btn = document.getElementById(`btn-week-${w}`);
+        if (!btn) continue;
+        if (w === state.activeWeek) {
+          btn.className = 'py-1.5 px-1 rounded-[8px] text-[11px] font-bold transition-all bg-white dark:bg-[#1C1C1E] text-[#007AFF] shadow-xs';
+        } else {
+          btn.className = 'py-1.5 px-1 rounded-[8px] text-[11px] font-semibold transition-all text-gray-600 dark:text-gray-400';
+        }
+      }
+    }
+
+    function updateTabButtons() {
+      document.querySelectorAll('.nav-tab').forEach(tabBtn => {
+        const id = tabBtn.id.replace('tab-', '');
+        const pill = tabBtn.querySelector('.tab-pill');
+        if (id === state.currentTab) {
+          tabBtn.classList.add('text-[#007AFF]');
+          if (pill) pill.className = 'tab-pill px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide bg-[#007AFF] text-white';
+        } else {
+          tabBtn.classList.remove('text-[#007AFF]');
+          if (pill) pill.className = 'tab-pill px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide bg-black/5 dark:bg-white/10 text-gray-600 dark:text-gray-300';
+        }
+      });
+    }
+
+    // Selección inteligente al tocar cajas editables para sobrescribir directamente
+    function selectEditableValue(inputEl, mode) {
+      if (!inputEl) return;
+      const val = inputEl.value || '';
+      setTimeout(() => {
+        try {
+          if (mode === 'weight') {
+            // Si termina en " kg", selecciona solo la parte numérica para mantener la unidad si se desea
+            const kgMatch = val.match(/^(.+?)(\s*kg)$/i);
+            if (kgMatch) {
+              inputEl.setSelectionRange(0, kgMatch[1].length);
+              return;
+            }
+          }
+          inputEl.select();
+          inputEl.setSelectionRange(0, val.length);
+        } catch (e) {}
+      }, 0);
+    }
+
+    function handleSetWeight(setKey, value) {
+      const w = getWeekData();
+      touchCurrentDayDate();
+      w.freeWeights[setKey] = value;
+      saveState();
+    }
+
+    function handleSetReps(setKey, value) {
+      const w = getWeekData();
+      touchCurrentDayDate();
+      w.actualReps[setKey] = value;
+      saveState();
+    }
+
+    function handleExerciseNote(exId, value) {
+      const w = getWeekData();
+      touchCurrentDayDate();
+      w.exerciseNotes[exId] = value;
+      saveState();
+    }
+
+    function toggleSetDone(setKey) {
+      const w = getWeekData();
+      touchCurrentDayDate();
+      w.completedSets[setKey] = !w.completedSets[setKey];
+      saveState();
+      renderContent();
+    }
+
+    function renderContent() {
+      updateWeekButtons();
+      updateTabButtons();
+      const container = document.getElementById('app-content');
+      if (!container) return;
+      const w = getWeekData();
+
+      if (state.currentTab === 'guide') {
+        const g = WORKOUT_DATA.guide;
+        container.innerHTML = `
+          <div class="ios-card p-4 space-y-1">
+            <h2 class="text-lg font-bold">${g.title}</h2>
+            <p class="text-xs text-gray-500 dark:text-gray-400">${g.subtitle} · Semana ${state.activeWeek}</p>
+          </div>
+          ${g.items.map(it => `
+            <div class="ios-card p-4 space-y-1.5">
+              <div class="text-sm font-bold text-[#007AFF]">${it.title}</div>
+              <p class="text-xs leading-relaxed text-gray-600 dark:text-gray-300">${it.text}</p>
+            </div>
+          `).join('')}
+        `;
+        return;
+      }
+
+      const dayKey = state.currentTab;
+      const day = WORKOUT_DATA[dayKey];
+      if (!day) return;
+
+      const dayDateVal = (w.dayDates && w.dayDates[dayKey]) ? w.dayDates[dayKey] : '';
+
+      const exercisesHtml = day.exercises.map(ex => {
+        const exNoteVal = (w.exerciseNotes[ex.id] !== undefined ? w.exerciseNotes[ex.id] : '').replace(/"/g, '&quot;');
+
+        const setsHtml = ex.sets.map(s => {
+          const setKey = `${ex.id}_${s.id}`;
+          const isDone = !!w.completedSets[setKey];
+          const initialWeight = w.freeWeights[setKey] !== undefined ? w.freeWeights[setKey] : (s.targetText || '');
+          const initialReps = w.actualReps[setKey] !== undefined ? w.actualReps[setKey] : (s.defaultReps || '');
+
+          const weightVal = String(initialWeight).replace(/"/g, '&quot;');
+          const repsVal = String(initialReps).replace(/"/g, '&quot;');
+
+          return `
+            <div class="ios-subcard p-3 space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="text-xs font-bold">${s.label} · <span class="text-[#007AFF]">${s.targetText}</span></div>
+                  <div class="text-[11px] text-gray-500 dark:text-gray-400">${s.detail}</div>
+                </div>
+                <button type="button" onclick="toggleSetDone('${setKey}')" class="px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0 transition ${
+                  isDone
+                    ? 'bg-[#34C759] text-white'
+                    : 'bg-black/10 dark:bg-white/10 text-gray-700 dark:text-gray-300'
+                }">
+                  ${isDone ? 'Hecho' : 'Marcar'}
+                </button>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[10px] font-semibold text-gray-500 dark:text-gray-400 mb-1">Peso / horquilla (editable)</label>
+                  <input
+                    type="text"
+                    inputmode="decimal"
+                    value="${weightVal}"
+                    onfocus="selectEditableValue(this, 'weight')"
+                    onclick="selectEditableValue(this, 'weight')"
+                    oninput="handleSetWeight('${setKey}', this.value)"
+                    class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#1C1C1E] border border-black/10 dark:border-white/10 text-xs font-medium text-gray-900 dark:text-gray-100"
+                  />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-semibold text-gray-500 dark:text-gray-400 mb-1">Repeticiones (editable)</label>
+                  <input
+                    type="text"
+                    inputmode="numeric"
+                    value="${repsVal}"
+                    onfocus="selectEditableValue(this, 'reps')"
+                    onclick="selectEditableValue(this, 'reps')"
+                    oninput="handleSetReps('${setKey}', this.value)"
+                    class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#1C1C1E] border border-black/10 dark:border-white/10 text-xs font-medium text-gray-900 dark:text-gray-100"
+                  />
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="ios-card p-4 space-y-3">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-base font-bold">${ex.number} · ${ex.name}</h3>
+                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#007AFF]/15 text-[#007AFF]">Sem ${state.activeWeek}</span>
+              </div>
+              <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">${ex.note}</p>
+            </div>
+
+            <div class="space-y-2">${setsHtml}</div>
+
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-500 dark:text-gray-400 mb-1">Notas del ejercicio</label>
+              <input
+                type="text"
+                value="${exNoteVal}"
+                placeholder="Sensaciones o notas de este ejercicio..."
+                oninput="handleExerciseNote('${ex.id}', this.value)"
+                class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#1C1C1E] border border-black/10 dark:border-white/10 text-xs text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500"
+              />
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="ios-card p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-lg font-bold">${day.title}</h2>
+            <span class="text-xs font-semibold text-[#007AFF]">Semana ${state.activeWeek}</span>
+          </div>
+          <p class="text-xs text-gray-500 dark:text-gray-400">${day.subtitle}</p>
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <label for="session-date-input" class="text-[11px] font-semibold text-gray-500 dark:text-gray-400">Fecha de esta sesión:</label>
+            <input
+              type="date"
+              id="session-date-input"
+              value="${dayDateVal}"
+              onchange="handleDayDateChange('${dayKey}', this.value)"
+              class="px-2.5 py-1 rounded-lg bg-[#F2F2F7] dark:bg-[#2C2C2E] border border-black/10 dark:border-white/10 text-xs font-medium text-gray-900 dark:text-gray-100"
+            />
+          </div>
+          <div class="ios-subcard p-2.5 text-[11px] text-gray-600 dark:text-gray-300">
+            <strong>Descarga (S4):</strong> ${day.deloadNote}
+          </div>
+        </div>
+        ${exercisesHtml}
+      `;
+    }
+
+    function setActiveWeek(w) {
+      state.activeWeek = w;
+      saveState();
+      renderContent();
+    }
+
+    function switchTab(t) {
+      state.currentTab = t;
+      saveState();
+      renderContent();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- CRONÓMETRO BASADO EN TIMESTAMP REAL (NO SE PAUSA AL BLOQUEAR EL MÓVIL) ---
+    let timerSeconds = state.lastTimerPreset || 60;
+    let timerInterval = null;
+    let timerRunning = false;
+    let timerEndTime = null;
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updatePresetButtonsUI() {
+      const selected = state.lastTimerPreset || 60;
+      [60, 90, 120, 150].forEach(sec => {
+        const btn = document.getElementById(`preset-${sec}`);
+        if (!btn) return;
+        if (sec === selected) {
+          btn.className = 'px-2.5 py-1.5 rounded-xl text-xs font-bold bg-[#007AFF] text-white active:scale-95';
+        } else {
+          btn.className = 'px-2.5 py-1.5 rounded-xl text-xs font-bold bg-black/5 dark:bg-white/10 text-gray-700 dark:text-gray-200 active:scale-95';
+        }
+      });
+    }
+
+    function updateTimerUI() {
+      const disp = document.getElementById('timer-display');
+      const pulse = document.getElementById('timer-pulse');
+      const presets = document.getElementById('timer-presets');
+      const controls = document.getElementById('timer-controls');
+      if (!disp || !pulse || !presets || !controls) return;
+
+      disp.textContent = formatTime(timerSeconds);
+      updatePresetButtonsUI();
+
+      if (timerRunning) {
+        presets.classList.add('hidden');
+        controls.classList.remove('hidden');
+        controls.classList.add('flex');
+        pulse.className = 'w-2.5 h-2.5 rounded-full bg-[#34C759] animate-pulse';
+      } else {
+        presets.classList.remove('hidden');
+        controls.classList.add('hidden');
+        controls.classList.remove('flex');
+        pulse.className = 'w-2.5 h-2.5 rounded-full bg-gray-400';
+      }
+    }
+
+    function syncTimerWithClock() {
+      if (!timerRunning || !timerEndTime) return;
+      const remaining = Math.max(0, Math.ceil((timerEndTime - Date.now()) / 1000));
+      timerSeconds = remaining;
+      if (remaining <= 0) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timerRunning = false;
+        timerEndTime = null;
+        timerSeconds = state.lastTimerPreset || 60;
+        updateTimerUI();
+        showToast('¡Tiempo de descanso completado!');
+      } else {
+        updateTimerUI();
+      }
+    }
+
+    function startTimer(seconds) {
+      clearInterval(timerInterval);
+      state.lastTimerPreset = seconds;
+      saveState();
+
+      timerSeconds = seconds;
+      timerEndTime = Date.now() + seconds * 1000;
+      timerRunning = true;
+      updateTimerUI();
+
+      timerInterval = setInterval(syncTimerWithClock, 250);
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerRunning = false;
+      timerEndTime = null;
+      timerSeconds = state.lastTimerPreset || 60;
+      updateTimerUI();
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        syncTimerWithClock();
+      }
+    });
+    window.addEventListener('focus', syncTimerWithClock);
+
+    // --- REINICIAR DÍA ---
+    function openResetConfirm() {
+      if (state.currentTab === 'guide') {
+        showToast('No hay series que reiniciar en la guía');
+        return;
+      }
+      const dayTitle = WORKOUT_DATA[state.currentTab]?.title || 'Día';
+      document.getElementById('reset-modal-title').textContent = `Reiniciar ${dayTitle} (Sem ${state.activeWeek})`;
+      document.getElementById('reset-modal').classList.remove('hidden');
+      document.getElementById('reset-modal').classList.add('flex');
+    }
+
+    function closeResetConfirm() {
+      document.getElementById('reset-modal').classList.add('hidden');
+      document.getElementById('reset-modal').classList.remove('flex');
+    }
+
+    function confirmResetDay(deleteNotesAndWeights) {
+      const dayKey = state.currentTab;
+      const day = WORKOUT_DATA[dayKey];
+      const w = getWeekData();
+      if (!day || !day.exercises) return;
+
+      if (deleteNotesAndWeights && w.dayDates) {
+        delete w.dayDates[dayKey];
+      }
+
+      day.exercises.forEach(ex => {
+        if (deleteNotesAndWeights) delete w.exerciseNotes[ex.id];
+        ex.sets.forEach(s => {
+          const setKey = `${ex.id}_${s.id}`;
+          if (deleteNotesAndWeights) {
+            delete w.completedSets[setKey];
+            delete w.freeWeights[setKey];
+            delete w.actualReps[setKey];
+          } else {
+            delete w.completedSets[setKey];
+          }
+        });
+      });
+
+      saveState();
+      closeResetConfirm();
+      renderContent();
+      showToast(deleteNotesAndWeights ? 'Datos del día borrados' : 'Checks reiniciados');
+    }
+
+    // --- INFORMES CON FILTRO POR FECHAS (MULTI-DÍA / MULTI-SEMANA) ---
+    function hasAnyDayData(w, dKey) {
+      const d = WORKOUT_DATA[dKey];
+      if (!d) return false;
+      return d.exercises.some(ex => {
+        if (w.exerciseNotes[ex.id]) return true;
+        return ex.sets.some(s => {
+          const setKey = `${ex.id}_${s.id}`;
+          return !!(w.completedSets[setKey] || w.freeWeights[setKey] !== undefined || w.actualReps[setKey] !== undefined);
+        });
+      });
+    }
+
+    function buildFilteredReportText() {
+      const fromInput = document.getElementById('report-date-from');
+      const toInput = document.getElementById('report-date-to');
+      const dateFrom = fromInput ? fromInput.value : '';
+      const dateTo = toInput ? toInput.value : '';
+      const isFilteringByDate = Boolean(dateFrom || dateTo);
+
+      const headerTitle = isFilteringByDate
+        ? `Mesociclo 16 — Informe (${dateFrom || 'inicio'} a ${dateTo || 'hoy'})`
+        : `Mesociclo 16 — Informe Completo (Todas las semanas y días)`;
+
+      const lines = [headerTitle];
+      let sessionsFound = 0;
+
+      ["1", "2", "3", "4"].forEach(wKey => {
+        const w = state.weeks[wKey];
+        if (!w) return;
+        const weekBlocks = [];
+
+        ['day1', 'day2', 'day3', 'day4'].forEach(dKey => {
+          if (!hasAnyDayData(w, dKey)) return;
+
+          const dDate = (w.dayDates && w.dayDates[dKey]) ? w.dayDates[dKey] : '';
+          if (isFilteringByDate) {
+            if (!dDate) return;
+            if (dateFrom && dDate < dateFrom) return;
+            if (dateTo && dDate > dateTo) return;
+          }
+
+          const d = WORKOUT_DATA[dKey];
+          const dayLines = [`  ${d.title}${dDate ? ` [${dDate}]` : ' [Sin fecha]'}:`];
+
+          d.exercises.forEach(ex => {
+            const parts = ex.sets
+              .map(s => {
+                const setKey = `${ex.id}_${s.id}`;
+                const mark = w.completedSets[setKey] ? '✓' : '·';
+                const fw = w.freeWeights[setKey] !== undefined ? w.freeWeights[setKey] : s.targetText;
+                const rp = w.actualReps[setKey] !== undefined ? `${w.actualReps[setKey]} reps` : '';
+                const info = [fw, rp].filter(Boolean).join(' · ');
+                return (w.completedSets[setKey] || w.freeWeights[setKey] !== undefined || w.actualReps[setKey] !== undefined)
+                  ? `${mark} ${s.label}${info ? ` (${info})` : ''}`
+                  : null;
+              })
+              .filter(Boolean);
+            const exNote = w.exerciseNotes[ex.id] ? ` [Nota: ${w.exerciseNotes[ex.id]}]` : '';
+            if (parts.length || exNote) {
+              dayLines.push(`    • ${ex.name}: ${parts.join(' | ')}${exNote}`);
+            }
+          });
+
+          if (dayLines.length > 1) {
+            sessionsFound++;
+            weekBlocks.push(dayLines.join('
+'));
+          }
+        });
+
+        if (weekBlocks.length > 0) {
+          lines.push(`
+=== Semana ${wKey} ===`);
+          lines.push(weekBlocks.join('
+
+'));
+        }
+      });
+
+      if (sessionsFound === 0) {
+        lines.push(
+          isFilteringByDate
+            ? '
+No hay sesiones registradas dentro de ese rango de fechas.
+(Asegúrate de que cada día entrenado tenga su fecha asignada en la cabecera del día).'
+            : '
+Todavía no hay entrenamientos registrados.'
+        );
+      }
+
+      return lines.join('
+');
+    }
+
+    function refreshReportPreview() {
+      const area = document.getElementById('export-preview-text');
+      if (area) area.value = buildFilteredReportText();
+    }
+
+    function clearReportDateFilter() {
+      const fromInput = document.getElementById('report-date-from');
+      const toInput = document.getElementById('report-date-to');
+      if (fromInput) fromInput.value = '';
+      if (toInput) toInput.value = '';
+      refreshReportPreview();
+    }
+
+    function openExportModal() {
+      refreshReportPreview();
+      document.getElementById('export-modal').classList.remove('hidden');
+      document.getElementById('export-modal').classList.add('flex');
+    }
+
+    function closeExportModal() {
+      document.getElementById('export-modal').classList.add('hidden');
+      document.getElementById('export-modal').classList.remove('flex');
+    }
+
+    function copyActiveWeekSummary() {
+      const txt = document.getElementById('export-preview-text').value;
+      navigator.clipboard?.writeText(txt);
+      showToast('Informe copiado');
+    }
+
+    function downloadJSONBackup() {
+      const payload = buildBackupPayload(state);
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const dateStr = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `Backup_Mesociclo16_${dateStr}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON (todas las semanas y días) descargado');
+    }
+
+    function triggerJSONImport() {
+      const input = document.getElementById('json-file-input');
+      input.value = '';
+      input.click();
+    }
+
+    async function handleJSONFileChange(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const imported = JSON.parse(text);
+        state = normalizeState(imported);
+        saveState();
+        applyTheme();
+        timerSeconds = state.lastTimerPreset || 60;
+        updateTimerUI();
+        renderContent();
+        closeExportModal();
+        showToast('Copia restaurada con éxito');
+      } catch (err) {
+        showToast('Error al leer el JSON');
+      } finally {
+        input.value = '';
+      }
+    }
+
+    applyTheme();
+    updateTimerUI();
+    renderContent();
+  </script>
+</body>
+</html>
